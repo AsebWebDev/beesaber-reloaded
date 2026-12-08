@@ -18,24 +18,24 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@hono/node-server": "^2.1.6",
+    "@hono/node-server": "^2.1.11",
     "@hono/zod-validator": "^0.9.1",
-    "better-auth": "^1.7.19",
+    "better-auth": "^1.7.27",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.17",
+    "hono": "^4.13.20",
     "openapi-fetch": "^0.17.0",
-    "pg-boss": "^12.38.1",
+    "pg-boss": "^12.39.0",
     "postgres": "^3.4.9",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^26.6.6",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.1",
     "drizzle-kit": "^0.31.11",
     "openapi-typescript": "^7.13.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.1"
   },
   "exports": {
     ".": "./src/app.ts"
