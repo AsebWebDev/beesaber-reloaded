@@ -3,7 +3,7 @@
   "paths": {
     "/api/v2/health": {
       "get": {
-        "operationId": "u8_getHealth_v2",
+        "operationId": "w5_getHealth_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -17,7 +17,7 @@
     },
     "/api/v2/realms": {
       "get": {
-        "operationId": "o9_getRealms_v2",
+        "operationId": "C9_getRealms_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -119,7 +119,7 @@
     },
     "/api/v2/realms/{id}": {
       "get": {
-        "operationId": "o9_getRealmById_v2",
+        "operationId": "C9_getRealmById_v2",
         "parameters": [
           {
             "name": "id",
@@ -127,6 +127,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -479,7 +480,7 @@
     },
     "/api/v2/realms/{id}/pp-curve": {
       "get": {
-        "operationId": "o9_getRealmPPCurve_v2",
+        "operationId": "C9_getRealmPPCurve_v2",
         "parameters": [
           {
             "name": "id",
@@ -487,6 +488,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -832,7 +834,7 @@
     },
     "/api/v2/players": {
       "get": {
-        "operationId": "Y7_getPlayers_v2",
+        "operationId": "h9_getPlayers_v2",
         "parameters": [
           {
             "name": "page",
@@ -842,6 +844,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -911,7 +914,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "description": "Include inactive players",
               "type": "string"
             },
@@ -922,7 +924,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "description": "Only include players currently visible in public live presence",
               "type": "string"
             },
@@ -1603,7 +1604,7 @@
     },
     "/api/v2/players/count": {
       "get": {
-        "operationId": "Y7_getPlayerCount_v2",
+        "operationId": "h9_getPlayerCount_v2",
         "parameters": [
           {
             "name": "realmId",
@@ -1621,7 +1622,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "description": "Include inactive players",
               "type": "string"
             },
@@ -1632,7 +1632,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "description": "Only count players currently visible in public live presence",
               "type": "string"
             },
@@ -2082,7 +2081,7 @@
     },
     "/api/v2/players/live-ids": {
       "get": {
-        "operationId": "Y7_getLivePlayerIdAliases_v2",
+        "operationId": "h9_getLivePlayerIdAliases_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -2297,7 +2296,7 @@
     },
     "/api/v2/players/vanity/{slug}": {
       "get": {
-        "operationId": "Y7_getPlayerByVanity_v2",
+        "operationId": "h9_getPlayerByVanity_v2",
         "parameters": [
           {
             "name": "slug",
@@ -3376,14 +3375,15 @@
     },
     "/api/v2/players/{id}": {
       "get": {
-        "operationId": "Y7_getPlayer_v2",
+        "operationId": "h9_getPlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -4453,14 +4453,15 @@
     },
     "/api/v2/players/{id}/profile": {
       "get": {
-        "operationId": "Y7_getPlayerProfile_v2",
+        "operationId": "h9_getPlayerProfile_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -5631,14 +5632,15 @@
     },
     "/api/v2/players/{id}/basic": {
       "get": {
-        "operationId": "Y7_getPlayerBasic_v2",
+        "operationId": "h9_getPlayerBasic_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -6101,14 +6103,15 @@
     },
     "/api/v2/players/{id}/history": {
       "get": {
-        "operationId": "Y7_getPlayerHistory_v2",
+        "operationId": "h9_getPlayerHistory_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -6481,14 +6484,15 @@
     },
     "/api/v2/players/{id}/global-history": {
       "get": {
-        "operationId": "Y7_getGlobalPlayerHistory_v2",
+        "operationId": "h9_getGlobalPlayerHistory_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -6788,14 +6792,15 @@
     },
     "/api/v2/players/{id}/scores/hash/{hash}/{mode}/{difficulty}": {
       "get": {
-        "operationId": "Y7_getPlayerScoreByHash_v2",
+        "operationId": "h9_getPlayerScoreByHash_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -6824,6 +6829,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -7303,14 +7309,15 @@
     },
     "/api/v2/players/{id}/scores": {
       "get": {
-        "operationId": "Y7_getPlayerScores_v2",
+        "operationId": "h9_getPlayerScores_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -7321,6 +7328,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -7394,6 +7402,7 @@
             "schema": {
               "description": "Leaderboard id",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Leaderboard id"
@@ -7405,6 +7414,7 @@
             "schema": {
               "description": "Map id",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Map id"
@@ -8115,14 +8125,15 @@
     },
     "/api/v2/players/{id}/aliases": {
       "get": {
-        "operationId": "$Ft_getAliases_v2",
+        "operationId": "Mun_getAliases_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -8386,14 +8397,15 @@
     },
     "/api/v2/players/{id}/aliases/{aliasId}/disable": {
       "post": {
-        "operationId": "$Ft_disableAlias_v2",
+        "operationId": "Mun_disableAlias_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -8402,6 +8414,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -8713,14 +8726,15 @@
     },
     "/api/v2/players/{id}/aliases/disable-all": {
       "post": {
-        "operationId": "$Ft_disableAllAliases_v2",
+        "operationId": "Mun_disableAllAliases_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -8969,14 +8983,15 @@
     },
     "/api/v2/player/{id}/relationships": {
       "get": {
-        "operationId": "U7_getRelationships_v2",
+        "operationId": "d9_getRelationships_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -9000,6 +9015,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -9460,14 +9476,15 @@
     },
     "/api/v2/player/{id}/follow": {
       "post": {
-        "operationId": "U7_followPlayer_v2",
+        "operationId": "d9_followPlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -9830,14 +9847,15 @@
     },
     "/api/v2/player/{id}/unfollow": {
       "post": {
-        "operationId": "U7_unfollowPlayer_v2",
+        "operationId": "d9_unfollowPlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -10200,14 +10218,15 @@
     },
     "/api/v2/players/{id}/report": {
       "post": {
-        "operationId": "G7_submitProfileReport_v2",
+        "operationId": "f9_submitProfileReport_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -10686,7 +10705,7 @@
     },
     "/api/v2/leaderboards": {
       "get": {
-        "operationId": "D8_getLeaderboardListings_v2",
+        "operationId": "B5_getLeaderboardListings_v2",
         "parameters": [
           {
             "name": "page",
@@ -10696,6 +10715,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -11307,7 +11327,7 @@
     },
     "/api/v2/leaderboards/{id}": {
       "get": {
-        "operationId": "D8_getLeaderboardById_v2",
+        "operationId": "B5_getLeaderboardById_v2",
         "parameters": [
           {
             "name": "id",
@@ -11315,6 +11335,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -11778,7 +11799,7 @@
     },
     "/api/v2/leaderboards/{id}/play-stats": {
       "get": {
-        "operationId": "D8_getLeaderboardPlayStatsById_v2",
+        "operationId": "B5_getLeaderboardPlayStatsById_v2",
         "parameters": [
           {
             "name": "id",
@@ -11786,6 +11807,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -12165,7 +12187,7 @@
     },
     "/api/v2/leaderboards/{id}/scores": {
       "get": {
-        "operationId": "D8_getLeaderboardScoresById_v2",
+        "operationId": "B5_getLeaderboardScoresById_v2",
         "parameters": [
           {
             "name": "id",
@@ -12173,6 +12195,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -12184,6 +12207,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -12791,7 +12815,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}": {
       "get": {
-        "operationId": "D8_getDifficultiesForHash_v2",
+        "operationId": "B5_getDifficultiesForHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -13137,7 +13161,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}/{mode}/{difficulty}": {
       "get": {
-        "operationId": "D8_getLeaderboardByHash_v2",
+        "operationId": "B5_getLeaderboardByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -13165,6 +13189,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -13628,7 +13653,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}/{mode}/{difficulty}/scores": {
       "get": {
-        "operationId": "D8_getLeaderboardScoresByHash_v2",
+        "operationId": "B5_getLeaderboardScoresByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -13656,6 +13681,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -13667,6 +13693,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -13777,7 +13804,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "description": "Include the authenticated player's score in playerScore",
               "type": "string"
             },
@@ -14456,7 +14482,7 @@
     },
     "/api/v2/live/tournaments": {
       "get": {
-        "operationId": "S5_listTournaments_v2",
+        "operationId": "T7_listTournaments_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -14572,7 +14598,7 @@
         ]
       },
       "post": {
-        "operationId": "S5_createTournament_v2",
+        "operationId": "T7_createTournament_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -15037,7 +15063,7 @@
     },
     "/api/v2/live/tournaments/options": {
       "get": {
-        "operationId": "S5_getWorkflowOptions_v2",
+        "operationId": "T7_getWorkflowOptions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -15196,7 +15222,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/settings": {
       "get": {
-        "operationId": "S5_getSettings_v2",
+        "operationId": "T7_getSettings_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -15621,7 +15647,7 @@
         ]
       },
       "put": {
-        "operationId": "S5_upsertSettings_v2",
+        "operationId": "T7_upsertSettings_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -16196,7 +16222,7 @@
     },
     "/api/v2/live/player/tournaments": {
       "get": {
-        "operationId": "v5_listPlayerTournaments_v2",
+        "operationId": "C7_listPlayerTournaments_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -16330,7 +16356,7 @@
     },
     "/api/v2/live/player/tournaments/{tournamentId}/rooms": {
       "get": {
-        "operationId": "v5_listPlayerRooms_v2",
+        "operationId": "C7_listPlayerRooms_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -16819,7 +16845,7 @@
     },
     "/api/v2/live/player/tournaments/{tournamentId}/rooms/{matchId}": {
       "get": {
-        "operationId": "v5_getPlayerRoom_v2",
+        "operationId": "C7_getPlayerRoom_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -17005,12 +17031,57 @@
                       ],
                       "additionalProperties": false
                     },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
                     "members": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "playerId": {
+                            "type": "string"
+                          },
+                          "connected": {
+                            "type": "boolean"
+                          },
+                          "isBot": {
+                            "type": "boolean"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "PLAYER",
+                              "VIEWER"
+                            ]
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "playState": {
+                            "type": "string",
+                            "enum": [
+                              "IN_MENU",
+                              "PAUSED",
+                              "IN_GAME"
+                            ]
+                          },
+                          "downloadState": {
+                            "type": "string",
+                            "enum": [
+                              "NONE",
+                              "DOWNLOADING",
+                              "DOWNLOADED",
+                              "ERROR"
+                            ]
+                          },
+                          "joinedAt": {
+                            "type": "string"
+                          },
+                          "lastSeenAt": {
                             "type": "string"
                           },
                           "player": {
@@ -17062,52 +17133,10 @@
                           "teamName": {
                             "nullable": true,
                             "type": "string"
-                          },
-                          "connected": {
-                            "type": "boolean"
-                          },
-                          "isBot": {
-                            "type": "boolean"
-                          },
-                          "role": {
-                            "type": "string",
-                            "enum": [
-                              "PLAYER",
-                              "VIEWER"
-                            ]
-                          },
-                          "active": {
-                            "type": "boolean"
-                          },
-                          "playState": {
-                            "type": "string",
-                            "enum": [
-                              "IN_MENU",
-                              "PAUSED",
-                              "IN_GAME"
-                            ]
-                          },
-                          "downloadState": {
-                            "type": "string",
-                            "enum": [
-                              "NONE",
-                              "DOWNLOADING",
-                              "DOWNLOADED",
-                              "ERROR"
-                            ]
-                          },
-                          "joinedAt": {
-                            "type": "string"
-                          },
-                          "lastSeenAt": {
-                            "type": "string"
                           }
                         },
                         "required": [
                           "playerId",
-                          "player",
-                          "teamId",
-                          "teamName",
                           "connected",
                           "isBot",
                           "role",
@@ -17115,16 +17144,13 @@
                           "playState",
                           "downloadState",
                           "joinedAt",
-                          "lastSeenAt"
+                          "lastSeenAt",
+                          "player",
+                          "teamId",
+                          "teamName"
                         ],
                         "additionalProperties": false
                       }
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    },
-                    "updatedAt": {
-                      "type": "string"
                     }
                   },
                   "required": [
@@ -17135,9 +17161,9 @@
                     "rosterMode",
                     "playerCount",
                     "selectedSong",
-                    "members",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "members"
                   ],
                   "additionalProperties": false
                 }
@@ -17431,7 +17457,7 @@
     },
     "/api/v2/live/player/rooms/by-invite-code/{inviteCode}": {
       "get": {
-        "operationId": "v5_getPlayerRoomByInviteCode_v2",
+        "operationId": "C7_getPlayerRoomByInviteCode_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -17606,12 +17632,57 @@
                       ],
                       "additionalProperties": false
                     },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "updatedAt": {
+                      "type": "string"
+                    },
                     "members": {
                       "type": "array",
                       "items": {
                         "type": "object",
                         "properties": {
                           "playerId": {
+                            "type": "string"
+                          },
+                          "connected": {
+                            "type": "boolean"
+                          },
+                          "isBot": {
+                            "type": "boolean"
+                          },
+                          "role": {
+                            "type": "string",
+                            "enum": [
+                              "PLAYER",
+                              "VIEWER"
+                            ]
+                          },
+                          "active": {
+                            "type": "boolean"
+                          },
+                          "playState": {
+                            "type": "string",
+                            "enum": [
+                              "IN_MENU",
+                              "PAUSED",
+                              "IN_GAME"
+                            ]
+                          },
+                          "downloadState": {
+                            "type": "string",
+                            "enum": [
+                              "NONE",
+                              "DOWNLOADING",
+                              "DOWNLOADED",
+                              "ERROR"
+                            ]
+                          },
+                          "joinedAt": {
+                            "type": "string"
+                          },
+                          "lastSeenAt": {
                             "type": "string"
                           },
                           "player": {
@@ -17663,52 +17734,10 @@
                           "teamName": {
                             "nullable": true,
                             "type": "string"
-                          },
-                          "connected": {
-                            "type": "boolean"
-                          },
-                          "isBot": {
-                            "type": "boolean"
-                          },
-                          "role": {
-                            "type": "string",
-                            "enum": [
-                              "PLAYER",
-                              "VIEWER"
-                            ]
-                          },
-                          "active": {
-                            "type": "boolean"
-                          },
-                          "playState": {
-                            "type": "string",
-                            "enum": [
-                              "IN_MENU",
-                              "PAUSED",
-                              "IN_GAME"
-                            ]
-                          },
-                          "downloadState": {
-                            "type": "string",
-                            "enum": [
-                              "NONE",
-                              "DOWNLOADING",
-                              "DOWNLOADED",
-                              "ERROR"
-                            ]
-                          },
-                          "joinedAt": {
-                            "type": "string"
-                          },
-                          "lastSeenAt": {
-                            "type": "string"
                           }
                         },
                         "required": [
                           "playerId",
-                          "player",
-                          "teamId",
-                          "teamName",
                           "connected",
                           "isBot",
                           "role",
@@ -17716,16 +17745,13 @@
                           "playState",
                           "downloadState",
                           "joinedAt",
-                          "lastSeenAt"
+                          "lastSeenAt",
+                          "player",
+                          "teamId",
+                          "teamName"
                         ],
                         "additionalProperties": false
                       }
-                    },
-                    "createdAt": {
-                      "type": "string"
-                    },
-                    "updatedAt": {
-                      "type": "string"
                     }
                   },
                   "required": [
@@ -17736,9 +17762,9 @@
                     "rosterMode",
                     "playerCount",
                     "selectedSong",
-                    "members",
                     "createdAt",
-                    "updatedAt"
+                    "updatedAt",
+                    "members"
                   ],
                   "additionalProperties": false
                 }
@@ -18032,7 +18058,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles": {
       "get": {
-        "operationId": "b5_listRoles_v2",
+        "operationId": "w7_listRoles_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -18405,7 +18431,7 @@
         ]
       },
       "post": {
-        "operationId": "b5_upsertRole_v2",
+        "operationId": "w7_upsertRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -18427,6 +18453,7 @@
                 "properties": {
                   "id": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   },
                   "name": {
@@ -19030,7 +19057,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}": {
       "delete": {
-        "operationId": "b5_deleteRole_v2",
+        "operationId": "w7_deleteRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -19048,6 +19075,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -19495,7 +19523,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}/assign": {
       "post": {
-        "operationId": "b5_assignRole_v2",
+        "operationId": "w7_assignRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -19513,6 +19541,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -19979,7 +20008,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}/assignments/{playerId}": {
       "delete": {
-        "operationId": "b5_unassignRole_v2",
+        "operationId": "w7_unassignRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -19997,6 +20026,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -20453,7 +20483,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/teams": {
       "get": {
-        "operationId": "b5_listTeams_v2",
+        "operationId": "w7_listTeams_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -20728,7 +20758,7 @@
         ]
       },
       "post": {
-        "operationId": "b5_upsertTeam_v2",
+        "operationId": "w7_upsertTeam_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -20750,6 +20780,7 @@
                 "properties": {
                   "id": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   },
                   "name": {
@@ -21224,7 +21255,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/teams/{teamId}": {
       "delete": {
-        "operationId": "b5_deleteTeam_v2",
+        "operationId": "w7_deleteTeam_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -21242,6 +21273,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -21689,7 +21721,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/authorized-players": {
       "get": {
-        "operationId": "b5_listAuthorizedPlayers_v2",
+        "operationId": "w7_listAuthorizedPlayers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -22031,7 +22063,7 @@
         ]
       },
       "put": {
-        "operationId": "b5_syncAuthorizedPlayers_v2",
+        "operationId": "w7_syncAuthorizedPlayers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -22063,6 +22095,7 @@
                         "teamId": {
                           "nullable": true,
                           "type": "integer",
+                          "minimum": 0,
                           "exclusiveMinimum": true
                         }
                       },
@@ -22669,7 +22702,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms": {
       "get": {
-        "operationId": "p5_listRooms_v2",
+        "operationId": "x7_listRooms_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -23154,7 +23187,7 @@
         ]
       },
       "post": {
-        "operationId": "p5_upsertRoom_v2",
+        "operationId": "x7_upsertRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -23946,7 +23979,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/view": {
       "get": {
-        "operationId": "p5_getRoomsView_v2",
+        "operationId": "x7_getRoomsView_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -24045,6 +24078,236 @@
                         "tournamentId",
                         "roleNames",
                         "permissions"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "authorizedPlayers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tournamentId": {
+                            "type": "string"
+                          },
+                          "playerId": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": [
+                              "STEAM",
+                              "OCULUS",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "player": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "playerNameInGame": {
+                                "type": "string"
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatar": {
+                                "type": "string"
+                              },
+                              "avatarVersion": {
+                                "type": "number"
+                              },
+                              "permissions": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "playerNameInGame",
+                              "country",
+                              "role",
+                              "avatar",
+                              "avatarVersion",
+                              "permissions"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "teamId": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "teamName": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "lastSyncedAt": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tournamentId",
+                          "playerId",
+                          "platform",
+                          "player",
+                          "teamId",
+                          "teamName",
+                          "lastSyncedAt",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "teams": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tournamentId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tournamentId",
+                          "name",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "options": {
+                      "type": "object",
+                      "properties": {
+                        "tournamentStatuses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "DRAFT",
+                              "ACTIVE",
+                              "ARCHIVED"
+                            ]
+                          }
+                        },
+                        "playerPlatforms": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "STEAM",
+                              "OCULUS",
+                              "UNKNOWN"
+                            ]
+                          }
+                        },
+                        "roomRosterModes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "TEAM",
+                              "FLAT"
+                            ]
+                          }
+                        },
+                        "roomMemberRoles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "PLAYER",
+                              "VIEWER"
+                            ]
+                          }
+                        },
+                        "mapDifficulties": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Easy",
+                              "Normal",
+                              "Hard",
+                              "Expert",
+                              "ExpertPlus"
+                            ]
+                          }
+                        },
+                        "mapCharacteristics": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Standard",
+                              "Lawless",
+                              "OneSaber",
+                              "NoArrows",
+                              "NinetyDegree",
+                              "ThreeSixtyDegree",
+                              "Lightshow"
+                            ]
+                          }
+                        },
+                        "tournamentPermissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "VIEW_TOURNAMENT",
+                              "EDIT_TOURNAMENT_SETTINGS",
+                              "EDIT_TOURNAMENT_ROLES",
+                              "ASSIGN_TOURNAMENT_ROLES",
+                              "SYNC_TOURNAMENT_PLAYERS",
+                              "MANAGE_MATCH_ROOMS",
+                              "COORDINATE_MATCHES",
+                              "CAST_MATCHES"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "tournamentStatuses",
+                        "playerPlatforms",
+                        "roomRosterModes",
+                        "roomMemberRoles",
+                        "mapDifficulties",
+                        "mapCharacteristics",
+                        "tournamentPermissions"
                       ],
                       "additionalProperties": false
                     },
@@ -24288,245 +24551,15 @@
                         ],
                         "additionalProperties": false
                       }
-                    },
-                    "authorizedPlayers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "number"
-                          },
-                          "tournamentId": {
-                            "type": "string"
-                          },
-                          "playerId": {
-                            "type": "string"
-                          },
-                          "platform": {
-                            "type": "string",
-                            "enum": [
-                              "STEAM",
-                              "OCULUS",
-                              "UNKNOWN"
-                            ]
-                          },
-                          "player": {
-                            "nullable": true,
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "name": {
-                                "type": "string"
-                              },
-                              "playerNameInGame": {
-                                "type": "string"
-                              },
-                              "country": {
-                                "type": "string"
-                              },
-                              "role": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "avatar": {
-                                "type": "string"
-                              },
-                              "avatarVersion": {
-                                "type": "number"
-                              },
-                              "permissions": {
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "id",
-                              "name",
-                              "playerNameInGame",
-                              "country",
-                              "role",
-                              "avatar",
-                              "avatarVersion",
-                              "permissions"
-                            ],
-                            "additionalProperties": false
-                          },
-                          "teamId": {
-                            "nullable": true,
-                            "type": "number"
-                          },
-                          "teamName": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "lastSyncedAt": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "createdAt": {
-                            "type": "string"
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "tournamentId",
-                          "playerId",
-                          "platform",
-                          "player",
-                          "teamId",
-                          "teamName",
-                          "lastSyncedAt",
-                          "createdAt",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "teams": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "number"
-                          },
-                          "tournamentId": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "createdAt": {
-                            "type": "string"
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "tournamentId",
-                          "name",
-                          "createdAt",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "options": {
-                      "type": "object",
-                      "properties": {
-                        "tournamentStatuses": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "DRAFT",
-                              "ACTIVE",
-                              "ARCHIVED"
-                            ]
-                          }
-                        },
-                        "playerPlatforms": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "STEAM",
-                              "OCULUS",
-                              "UNKNOWN"
-                            ]
-                          }
-                        },
-                        "roomRosterModes": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "TEAM",
-                              "FLAT"
-                            ]
-                          }
-                        },
-                        "roomMemberRoles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "PLAYER",
-                              "VIEWER"
-                            ]
-                          }
-                        },
-                        "mapDifficulties": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "Easy",
-                              "Normal",
-                              "Hard",
-                              "Expert",
-                              "ExpertPlus"
-                            ]
-                          }
-                        },
-                        "mapCharacteristics": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "Standard",
-                              "Lawless",
-                              "OneSaber",
-                              "NoArrows",
-                              "NinetyDegree",
-                              "ThreeSixtyDegree",
-                              "Lightshow"
-                            ]
-                          }
-                        },
-                        "tournamentPermissions": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "VIEW_TOURNAMENT",
-                              "EDIT_TOURNAMENT_SETTINGS",
-                              "EDIT_TOURNAMENT_ROLES",
-                              "ASSIGN_TOURNAMENT_ROLES",
-                              "SYNC_TOURNAMENT_PLAYERS",
-                              "MANAGE_MATCH_ROOMS",
-                              "COORDINATE_MATCHES",
-                              "CAST_MATCHES"
-                            ]
-                          }
-                        }
-                      },
-                      "required": [
-                        "tournamentStatuses",
-                        "playerPlatforms",
-                        "roomRosterModes",
-                        "roomMemberRoles",
-                        "mapDifficulties",
-                        "mapCharacteristics",
-                        "tournamentPermissions"
-                      ],
-                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "settings",
                     "access",
-                    "rooms",
                     "authorizedPlayers",
                     "teams",
-                    "options"
+                    "options",
+                    "rooms"
                   ],
                   "additionalProperties": false
                 }
@@ -24894,7 +24927,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/view": {
       "get": {
-        "operationId": "p5_getRoomView_v2",
+        "operationId": "x7_getRoomView_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -25003,6 +25036,236 @@
                         "tournamentId",
                         "roleNames",
                         "permissions"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "authorizedPlayers": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tournamentId": {
+                            "type": "string"
+                          },
+                          "playerId": {
+                            "type": "string"
+                          },
+                          "platform": {
+                            "type": "string",
+                            "enum": [
+                              "STEAM",
+                              "OCULUS",
+                              "UNKNOWN"
+                            ]
+                          },
+                          "player": {
+                            "nullable": true,
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "playerNameInGame": {
+                                "type": "string"
+                              },
+                              "country": {
+                                "type": "string"
+                              },
+                              "role": {
+                                "nullable": true,
+                                "type": "string"
+                              },
+                              "avatar": {
+                                "type": "string"
+                              },
+                              "avatarVersion": {
+                                "type": "number"
+                              },
+                              "permissions": {
+                                "type": "number"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name",
+                              "playerNameInGame",
+                              "country",
+                              "role",
+                              "avatar",
+                              "avatarVersion",
+                              "permissions"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "teamId": {
+                            "nullable": true,
+                            "type": "number"
+                          },
+                          "teamName": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "lastSyncedAt": {
+                            "nullable": true,
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tournamentId",
+                          "playerId",
+                          "platform",
+                          "player",
+                          "teamId",
+                          "teamName",
+                          "lastSyncedAt",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "teams": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "number"
+                          },
+                          "tournamentId": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "createdAt": {
+                            "type": "string"
+                          },
+                          "updatedAt": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "tournamentId",
+                          "name",
+                          "createdAt",
+                          "updatedAt"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "options": {
+                      "type": "object",
+                      "properties": {
+                        "tournamentStatuses": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "DRAFT",
+                              "ACTIVE",
+                              "ARCHIVED"
+                            ]
+                          }
+                        },
+                        "playerPlatforms": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "STEAM",
+                              "OCULUS",
+                              "UNKNOWN"
+                            ]
+                          }
+                        },
+                        "roomRosterModes": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "TEAM",
+                              "FLAT"
+                            ]
+                          }
+                        },
+                        "roomMemberRoles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "PLAYER",
+                              "VIEWER"
+                            ]
+                          }
+                        },
+                        "mapDifficulties": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Easy",
+                              "Normal",
+                              "Hard",
+                              "Expert",
+                              "ExpertPlus"
+                            ]
+                          }
+                        },
+                        "mapCharacteristics": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "Standard",
+                              "Lawless",
+                              "OneSaber",
+                              "NoArrows",
+                              "NinetyDegree",
+                              "ThreeSixtyDegree",
+                              "Lightshow"
+                            ]
+                          }
+                        },
+                        "tournamentPermissions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "VIEW_TOURNAMENT",
+                              "EDIT_TOURNAMENT_SETTINGS",
+                              "EDIT_TOURNAMENT_ROLES",
+                              "ASSIGN_TOURNAMENT_ROLES",
+                              "SYNC_TOURNAMENT_PLAYERS",
+                              "MANAGE_MATCH_ROOMS",
+                              "COORDINATE_MATCHES",
+                              "CAST_MATCHES"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "tournamentStatuses",
+                        "playerPlatforms",
+                        "roomRosterModes",
+                        "roomMemberRoles",
+                        "mapDifficulties",
+                        "mapCharacteristics",
+                        "tournamentPermissions"
                       ],
                       "additionalProperties": false
                     },
@@ -25483,246 +25746,16 @@
                         ],
                         "additionalProperties": false
                       }
-                    },
-                    "authorizedPlayers": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "number"
-                          },
-                          "tournamentId": {
-                            "type": "string"
-                          },
-                          "playerId": {
-                            "type": "string"
-                          },
-                          "platform": {
-                            "type": "string",
-                            "enum": [
-                              "STEAM",
-                              "OCULUS",
-                              "UNKNOWN"
-                            ]
-                          },
-                          "player": {
-                            "nullable": true,
-                            "type": "object",
-                            "properties": {
-                              "id": {
-                                "type": "string"
-                              },
-                              "name": {
-                                "type": "string"
-                              },
-                              "playerNameInGame": {
-                                "type": "string"
-                              },
-                              "country": {
-                                "type": "string"
-                              },
-                              "role": {
-                                "nullable": true,
-                                "type": "string"
-                              },
-                              "avatar": {
-                                "type": "string"
-                              },
-                              "avatarVersion": {
-                                "type": "number"
-                              },
-                              "permissions": {
-                                "type": "number"
-                              }
-                            },
-                            "required": [
-                              "id",
-                              "name",
-                              "playerNameInGame",
-                              "country",
-                              "role",
-                              "avatar",
-                              "avatarVersion",
-                              "permissions"
-                            ],
-                            "additionalProperties": false
-                          },
-                          "teamId": {
-                            "nullable": true,
-                            "type": "number"
-                          },
-                          "teamName": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "lastSyncedAt": {
-                            "nullable": true,
-                            "type": "string"
-                          },
-                          "createdAt": {
-                            "type": "string"
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "tournamentId",
-                          "playerId",
-                          "platform",
-                          "player",
-                          "teamId",
-                          "teamName",
-                          "lastSyncedAt",
-                          "createdAt",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "teams": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "id": {
-                            "type": "number"
-                          },
-                          "tournamentId": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          },
-                          "createdAt": {
-                            "type": "string"
-                          },
-                          "updatedAt": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "id",
-                          "tournamentId",
-                          "name",
-                          "createdAt",
-                          "updatedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "options": {
-                      "type": "object",
-                      "properties": {
-                        "tournamentStatuses": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "DRAFT",
-                              "ACTIVE",
-                              "ARCHIVED"
-                            ]
-                          }
-                        },
-                        "playerPlatforms": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "STEAM",
-                              "OCULUS",
-                              "UNKNOWN"
-                            ]
-                          }
-                        },
-                        "roomRosterModes": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "TEAM",
-                              "FLAT"
-                            ]
-                          }
-                        },
-                        "roomMemberRoles": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "PLAYER",
-                              "VIEWER"
-                            ]
-                          }
-                        },
-                        "mapDifficulties": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "Easy",
-                              "Normal",
-                              "Hard",
-                              "Expert",
-                              "ExpertPlus"
-                            ]
-                          }
-                        },
-                        "mapCharacteristics": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "Standard",
-                              "Lawless",
-                              "OneSaber",
-                              "NoArrows",
-                              "NinetyDegree",
-                              "ThreeSixtyDegree",
-                              "Lightshow"
-                            ]
-                          }
-                        },
-                        "tournamentPermissions": {
-                          "type": "array",
-                          "items": {
-                            "type": "string",
-                            "enum": [
-                              "VIEW_TOURNAMENT",
-                              "EDIT_TOURNAMENT_SETTINGS",
-                              "EDIT_TOURNAMENT_ROLES",
-                              "ASSIGN_TOURNAMENT_ROLES",
-                              "SYNC_TOURNAMENT_PLAYERS",
-                              "MANAGE_MATCH_ROOMS",
-                              "COORDINATE_MATCHES",
-                              "CAST_MATCHES"
-                            ]
-                          }
-                        }
-                      },
-                      "required": [
-                        "tournamentStatuses",
-                        "playerPlatforms",
-                        "roomRosterModes",
-                        "roomMemberRoles",
-                        "mapDifficulties",
-                        "mapCharacteristics",
-                        "tournamentPermissions"
-                      ],
-                      "additionalProperties": false
                     }
                   },
                   "required": [
                     "settings",
                     "access",
-                    "room",
-                    "finalScores",
                     "authorizedPlayers",
                     "teams",
-                    "options"
+                    "options",
+                    "room",
+                    "finalScores"
                   ],
                   "additionalProperties": false
                 }
@@ -26204,7 +26237,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/members": {
       "put": {
-        "operationId": "p5_setRoomMembers_v2",
+        "operationId": "x7_setRoomMembers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -27001,7 +27034,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/song": {
       "put": {
-        "operationId": "p5_setRoomSong_v2",
+        "operationId": "x7_setRoomSong_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -27034,11 +27067,13 @@
                   "mapId": {
                     "nullable": true,
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   },
                   "leaderboardId": {
                     "nullable": true,
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   },
                   "difficulty": {
@@ -27907,7 +27942,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/close": {
       "post": {
-        "operationId": "p5_closeRoom_v2",
+        "operationId": "x7_closeRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -28425,7 +28460,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}": {
       "delete": {
-        "operationId": "p5_deleteRoom_v2",
+        "operationId": "x7_deleteRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -28943,7 +28978,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/start": {
       "post": {
-        "operationId": "d5_startMap_v2",
+        "operationId": "b7_startMap_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -29487,7 +29522,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/return-to-menu": {
       "post": {
-        "operationId": "d5_returnToMenu_v2",
+        "operationId": "b7_returnToMenu_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -30005,7 +30040,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/prompt": {
       "post": {
-        "operationId": "d5_prompt_v2",
+        "operationId": "b7_prompt_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -30065,6 +30100,7 @@
                   },
                   "timeoutMs": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   }
                 },
@@ -30571,7 +30607,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/players/{playerId}/bottify": {
       "post": {
-        "operationId": "d5_bottifyPlayer_v2",
+        "operationId": "b7_bottifyPlayer_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -31118,7 +31154,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/players/{playerId}/unbottify": {
       "post": {
-        "operationId": "d5_unbottifyPlayer_v2",
+        "operationId": "b7_unbottifyPlayer_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -31645,7 +31681,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/watch/follow": {
       "post": {
-        "operationId": "d5_followRoom_v2",
+        "operationId": "b7_followRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -32173,7 +32209,7 @@
     },
     "/api/v2/maps": {
       "get": {
-        "operationId": "N5_getMapListings_v2",
+        "operationId": "N7_getMapListings_v2",
         "parameters": [
           {
             "name": "page",
@@ -32183,6 +32219,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -32795,7 +32832,7 @@
     },
     "/api/v2/maps/hash/{hash}": {
       "get": {
-        "operationId": "N5_getMapByHash_v2",
+        "operationId": "N7_getMapByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -33269,7 +33306,7 @@
     },
     "/api/v2/maps/{id}": {
       "get": {
-        "operationId": "N5_getMapById_v2",
+        "operationId": "N7_getMapById_v2",
         "parameters": [
           {
             "name": "id",
@@ -33277,6 +33314,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -34460,7 +34498,7 @@
     },
     "/api/v2/auth/steam": {
       "get": {
-        "operationId": "HDt_steamLogin_v2",
+        "operationId": "fin_steamLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -34742,7 +34780,7 @@
     },
     "/api/v2/auth/steam/callback": {
       "get": {
-        "operationId": "HDt_steamCallback_v2",
+        "operationId": "fin_steamCallback_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -34756,7 +34794,7 @@
     },
     "/api/v2/auth/patreon": {
       "get": {
-        "operationId": "HDt_patreonLogin_v2",
+        "operationId": "fin_patreonLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -35027,7 +35065,7 @@
     },
     "/api/v2/auth/patreon/callback": {
       "get": {
-        "operationId": "HDt_patreonCallback_v2",
+        "operationId": "fin_patreonCallback_v2",
         "parameters": [
           {
             "name": "code",
@@ -35238,7 +35276,7 @@
     },
     "/api/v2/auth/discord": {
       "get": {
-        "operationId": "HDt_discordLogin_v2",
+        "operationId": "fin_discordLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -35509,7 +35547,7 @@
     },
     "/api/v2/auth/discord/callback": {
       "get": {
-        "operationId": "HDt_discordCallback_v2",
+        "operationId": "fin_discordCallback_v2",
         "parameters": [
           {
             "name": "code",
@@ -35720,7 +35758,7 @@
     },
     "/api/v2/auth/token": {
       "get": {
-        "operationId": "HDt_getToken_v2",
+        "operationId": "fin_getToken_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -35790,7 +35828,7 @@
     },
     "/api/v2/auth/email/start": {
       "post": {
-        "operationId": "HDt_startEmailLogin_v2",
+        "operationId": "fin_startEmailLogin_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -35802,7 +35840,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
                     "description": "Email address to send the one-time code to"
                   }
                 },
@@ -36202,7 +36240,7 @@
     },
     "/api/v2/auth/email/verify": {
       "post": {
-        "operationId": "HDt_verifyEmailLogin_v2",
+        "operationId": "fin_verifyEmailLogin_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -36656,7 +36694,7 @@
     },
     "/api/v2/auth/logout": {
       "post": {
-        "operationId": "HDt_logout_v2",
+        "operationId": "fin_logout_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -36862,7 +36900,7 @@
     },
     "/api/v2/auth/signup/start": {
       "post": {
-        "operationId": "X6_startSignup_v2",
+        "operationId": "h5_startSignup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -36874,7 +36912,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
                     "description": "Email address to send the one-time code to"
                   }
                 },
@@ -37274,7 +37312,7 @@
     },
     "/api/v2/auth/signup/complete": {
       "post": {
-        "operationId": "X6_completeSignup_v2",
+        "operationId": "h5_completeSignup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -37286,7 +37324,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "challengeId": {
                     "type": "string",
@@ -37733,7 +37771,7 @@
     },
     "/api/v2/auth/password/login": {
       "post": {
-        "operationId": "X6_loginWithPassword_v2",
+        "operationId": "h5_loginWithPassword_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -37745,7 +37783,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "password": {
                     "type": "string",
@@ -38037,7 +38075,7 @@
     },
     "/api/v2/auth/password/reset/start": {
       "post": {
-        "operationId": "X6_startPasswordReset_v2",
+        "operationId": "h5_startPasswordReset_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38049,7 +38087,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
                     "description": "Email address to send the one-time code to"
                   }
                 },
@@ -38449,7 +38487,7 @@
     },
     "/api/v2/auth/password/reset/complete": {
       "post": {
-        "operationId": "X6_completePasswordReset_v2",
+        "operationId": "h5_completePasswordReset_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38461,7 +38499,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "challengeId": {
                     "type": "string",
@@ -38901,7 +38939,7 @@
     },
     "/api/v2/auth/password/credential": {
       "get": {
-        "operationId": "X6_getPasswordCredential_v2",
+        "operationId": "h5_getPasswordCredential_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -38986,7 +39024,7 @@
     },
     "/api/v2/auth/password/setup/start": {
       "post": {
-        "operationId": "X6_startPasswordSetup_v2",
+        "operationId": "h5_startPasswordSetup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38998,7 +39036,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
                     "description": "Email address to send the one-time code to"
                   }
                 },
@@ -39398,7 +39436,7 @@
     },
     "/api/v2/auth/password/setup/complete": {
       "post": {
-        "operationId": "X6_completePasswordSetup_v2",
+        "operationId": "h5_completePasswordSetup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -39410,7 +39448,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
                   },
                   "challengeId": {
                     "type": "string",
@@ -39826,7 +39864,7 @@
     },
     "/api/v2/auth/password/change": {
       "post": {
-        "operationId": "X6_changePassword_v2",
+        "operationId": "h5_changePassword_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -40243,7 +40281,7 @@
     },
     "/api/v2/auth/passkey/register/options": {
       "post": {
-        "operationId": "W6_startRegistration_v2",
+        "operationId": "u5_startRegistration_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -40505,7 +40543,7 @@
     },
     "/api/v2/auth/passkey/register/verify": {
       "post": {
-        "operationId": "W6_verifyRegistration_v2",
+        "operationId": "u5_verifyRegistration_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -40933,7 +40971,7 @@
     },
     "/api/v2/auth/passkey/login/options": {
       "post": {
-        "operationId": "W6_startAuthentication_v2",
+        "operationId": "u5_startAuthentication_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -41146,7 +41184,7 @@
     },
     "/api/v2/auth/passkey/login/verify": {
       "post": {
-        "operationId": "W6_verifyAuthentication_v2",
+        "operationId": "u5_verifyAuthentication_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -41583,7 +41621,7 @@
     },
     "/api/v2/auth/passkeys": {
       "get": {
-        "operationId": "W6_listPasskeys_v2",
+        "operationId": "u5_listPasskeys_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -41686,7 +41724,7 @@
     },
     "/api/v2/auth/passkeys/{id}": {
       "patch": {
-        "operationId": "W6_renamePasskey_v2",
+        "operationId": "u5_renamePasskey_v2",
         "parameters": [
           {
             "name": "id",
@@ -41694,6 +41732,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -42026,7 +42065,7 @@
         ]
       },
       "delete": {
-        "operationId": "W6_deletePasskey_v2",
+        "operationId": "u5_deletePasskey_v2",
         "parameters": [
           {
             "name": "id",
@@ -42034,6 +42073,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -42348,7 +42388,7 @@
     },
     "/api/v2/auth/device/start": {
       "post": {
-        "operationId": "H6_startDeviceLogin_v2",
+        "operationId": "l5_startDeviceLogin_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -42559,7 +42599,7 @@
     },
     "/api/v2/auth/device/status": {
       "get": {
-        "operationId": "H6_getDeviceLoginStatus_v2",
+        "operationId": "l5_getDeviceLoginStatus_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -42634,7 +42674,7 @@
     },
     "/api/v2/oauth/authorize/info": {
       "get": {
-        "operationId": "R7_getAuthorizeInfo_v2",
+        "operationId": "c9_getAuthorizeInfo_v2",
         "parameters": [
           {
             "name": "client_id",
@@ -42955,7 +42995,7 @@
     },
     "/api/v2/oauth/authorize/approve": {
       "post": {
-        "operationId": "R7_approveAuthorization_v2",
+        "operationId": "c9_approveAuthorization_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -43252,7 +43292,7 @@
     },
     "/api/v2/oauth/token": {
       "post": {
-        "operationId": "R7_token_v2",
+        "operationId": "c9_token_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -43597,7 +43637,7 @@
     },
     "/api/v2/oauth/userinfo": {
       "get": {
-        "operationId": "R7_userinfo_v2",
+        "operationId": "c9_userinfo_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -43719,7 +43759,7 @@
     },
     "/api/v2/oauth/clients": {
       "get": {
-        "operationId": "P7_listClients_v2",
+        "operationId": "a9_listClients_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -43827,7 +43867,7 @@
         ]
       },
       "post": {
-        "operationId": "P7_createClient_v2",
+        "operationId": "a9_createClient_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -44159,7 +44199,7 @@
     },
     "/api/v2/oauth/clients/{id}": {
       "patch": {
-        "operationId": "P7_updateClient_v2",
+        "operationId": "a9_updateClient_v2",
         "parameters": [
           {
             "name": "id",
@@ -44167,6 +44207,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -44596,7 +44637,7 @@
         ]
       },
       "delete": {
-        "operationId": "P7_revokeClient_v2",
+        "operationId": "a9_revokeClient_v2",
         "parameters": [
           {
             "name": "id",
@@ -44604,6 +44645,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -44967,7 +45009,7 @@
     },
     "/api/v2/oauth/clients/{id}/rotate-secret": {
       "post": {
-        "operationId": "P7_rotateSecret_v2",
+        "operationId": "a9_rotateSecret_v2",
         "parameters": [
           {
             "name": "id",
@@ -44975,6 +45017,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -45339,7 +45382,7 @@
     },
     "/api/v2/game/auth": {
       "post": {
-        "operationId": "nkt_authenticate_v2",
+        "operationId": "Dan_authenticate_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -45381,6 +45424,7 @@
                   "uploadProtocolVersion": {
                     "description": "Upload protocol version",
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   },
                   "pluginVersion": {
@@ -45958,7 +46002,7 @@
     "/api/v2/game/upload": {
       "post": {
         "description": "Requires a game session. Lower or duplicate scores are accepted when otherwise valid.",
-        "operationId": "nkt_uploadScore_v2",
+        "operationId": "Dan_uploadScore_v2",
         "parameters": [
           {
             "name": "x-upload-version-hash",
@@ -46576,7 +46620,7 @@
     },
     "/api/v2/game/realms": {
       "put": {
-        "operationId": "nkt_setActiveRealms_v2",
+        "operationId": "Dan_setActiveRealms_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -46590,6 +46634,7 @@
                     "type": "array",
                     "items": {
                       "type": "integer",
+                      "minimum": 0,
                       "exclusiveMinimum": true
                     },
                     "description": "Realm IDs to upload scores to"
@@ -46986,7 +47031,7 @@
     },
     "/api/v2/game/official-builds": {
       "post": {
-        "operationId": "$6_registerOfficialBuild_v2",
+        "operationId": "_5_registerOfficialBuild_v2",
         "parameters": [
           {
             "name": "Authorization",
@@ -47638,7 +47683,7 @@
     },
     "/api/v2/ranking/requests": {
       "get": {
-        "operationId": "r9_getRequests_v2",
+        "operationId": "x9_getRequests_v2",
         "parameters": [
           {
             "name": "page",
@@ -47648,6 +47693,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -48188,7 +48234,7 @@
         ]
       },
       "post": {
-        "operationId": "r9_createRequest_v2",
+        "operationId": "x9_createRequest_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -48199,6 +48245,7 @@
                 "properties": {
                   "mapId": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true,
                     "description": "Map ID to request ranking for"
                   },
@@ -48213,6 +48260,7 @@
                     "type": "array",
                     "items": {
                       "type": "integer",
+                      "minimum": 0,
                       "exclusiveMinimum": true
                     },
                     "description": "Leaderboard IDs to include"
@@ -49270,7 +49318,7 @@
     },
     "/api/v2/ranking/requests/{id}": {
       "get": {
-        "operationId": "r9_getRequestById_v2",
+        "operationId": "x9_getRequestById_v2",
         "parameters": [
           {
             "name": "id",
@@ -49278,6 +49326,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -50193,7 +50242,7 @@
         ]
       },
       "put": {
-        "operationId": "r9_replaceRequest_v2",
+        "operationId": "x9_replaceRequest_v2",
         "parameters": [
           {
             "name": "id",
@@ -50201,6 +50250,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -50214,6 +50264,7 @@
                 "properties": {
                   "mapId": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true,
                     "description": "Map ID"
                   },
@@ -50228,6 +50279,7 @@
                     "type": "array",
                     "items": {
                       "type": "integer",
+                      "minimum": 0,
                       "exclusiveMinimum": true
                     },
                     "description": "Leaderboard IDs"
@@ -51285,7 +51337,7 @@
     },
     "/api/v2/ranking/requests/unrank": {
       "post": {
-        "operationId": "r9_createUnrankRequest_v2",
+        "operationId": "x9_createUnrankRequest_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -51296,6 +51348,7 @@
                 "properties": {
                   "mapId": {
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true,
                     "description": "Map ID to request unranking for"
                   },
@@ -51310,6 +51363,7 @@
                     "type": "array",
                     "items": {
                       "type": "integer",
+                      "minimum": 0,
                       "exclusiveMinimum": true
                     },
                     "description": "Leaderboard IDs to include"
@@ -52367,7 +52421,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/vote": {
       "post": {
-        "operationId": "r9_rtVote_v2",
+        "operationId": "x9_rtVote_v2",
         "parameters": [
           {
             "name": "id",
@@ -52375,6 +52429,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -52714,7 +52769,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/comment": {
       "post": {
-        "operationId": "r9_rtComment_v2",
+        "operationId": "x9_rtComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -52722,6 +52777,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -53059,7 +53115,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/vote": {
       "post": {
-        "operationId": "r9_qatVote_v2",
+        "operationId": "x9_qatVote_v2",
         "parameters": [
           {
             "name": "id",
@@ -53067,6 +53123,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -53407,7 +53464,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/comment": {
       "post": {
-        "operationId": "r9_qatComment_v2",
+        "operationId": "x9_qatComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -53415,6 +53472,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -53752,7 +53810,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/comment/{commentId}": {
       "delete": {
-        "operationId": "r9_rtDeleteComment_v2",
+        "operationId": "x9_rtDeleteComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -53760,6 +53818,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -53769,6 +53828,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -54141,7 +54201,7 @@
         ]
       },
       "patch": {
-        "operationId": "r9_rtEditComment_v2",
+        "operationId": "x9_rtEditComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -54149,6 +54209,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -54158,6 +54219,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -54547,7 +54609,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/comment/{commentId}": {
       "delete": {
-        "operationId": "r9_qatDeleteComment_v2",
+        "operationId": "x9_qatDeleteComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -54555,6 +54617,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -54564,6 +54627,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -54936,7 +55000,7 @@
         ]
       },
       "patch": {
-        "operationId": "r9_qatEditComment_v2",
+        "operationId": "x9_qatEditComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -54944,6 +55008,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -54953,6 +55018,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -55342,7 +55408,7 @@
     },
     "/api/v2/ranking/requests/{id}/qualify": {
       "post": {
-        "operationId": "r9_qualify_v2",
+        "operationId": "x9_qualify_v2",
         "parameters": [
           {
             "name": "id",
@@ -55350,6 +55416,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -55369,6 +55436,7 @@
                   "leaderboardId": {
                     "description": "Limit the action to one leaderboard",
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   }
                 }
@@ -55683,7 +55751,7 @@
     },
     "/api/v2/ranking/requests/{id}/deny": {
       "post": {
-        "operationId": "r9_deny_v2",
+        "operationId": "x9_deny_v2",
         "parameters": [
           {
             "name": "id",
@@ -55691,6 +55759,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -55710,6 +55779,7 @@
                   "leaderboardId": {
                     "description": "Limit the action to one leaderboard",
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   }
                 }
@@ -56024,7 +56094,7 @@
     },
     "/api/v2/ranking/requests/{id}/approve": {
       "post": {
-        "operationId": "r9_approve_v2",
+        "operationId": "x9_approve_v2",
         "parameters": [
           {
             "name": "id",
@@ -56032,6 +56102,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -56051,6 +56122,7 @@
                   "leaderboardId": {
                     "description": "Limit the action to one leaderboard",
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   }
                 }
@@ -56365,7 +56437,7 @@
     },
     "/api/v2/scores/{id}": {
       "get": {
-        "operationId": "f9_getScore_v2",
+        "operationId": "D9_getScore_v2",
         "parameters": [
           {
             "name": "id",
@@ -56373,6 +56445,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -56392,7 +56465,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "description": "Include detailed replay statistics",
               "type": "string"
             },
@@ -57609,7 +57681,7 @@
     },
     "/api/v2/scores/{id}/history": {
       "get": {
-        "operationId": "f9_getScoreHistory_v2",
+        "operationId": "D9_getScoreHistory_v2",
         "parameters": [
           {
             "name": "id",
@@ -57617,6 +57689,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -57639,6 +57712,7 @@
               "default": 1,
               "description": "Page number",
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             },
             "description": "Page number"
@@ -58351,7 +58425,7 @@
     },
     "/api/v2/scores/{id}/replay": {
       "get": {
-        "operationId": "f9_downloadReplay_v2",
+        "operationId": "D9_downloadReplay_v2",
         "parameters": [
           {
             "name": "id",
@@ -58359,6 +58433,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -58838,7 +58913,7 @@
     },
     "/api/v2/scores/{id}/stats": {
       "get": {
-        "operationId": "f9_getScoreStats_v2",
+        "operationId": "D9_getScoreStats_v2",
         "parameters": [
           {
             "name": "id",
@@ -58846,6 +58921,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -59862,7 +59938,7 @@
     },
     "/api/v2/admin/badges": {
       "get": {
-        "operationId": "ETt_getAllBadges_v2",
+        "operationId": "Utn_getAllBadges_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -59951,7 +60027,7 @@
         ]
       },
       "post": {
-        "operationId": "ETt_createBadge_v2",
+        "operationId": "Utn_createBadge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -60377,7 +60453,7 @@
     },
     "/api/v2/admin/badges/{id}": {
       "put": {
-        "operationId": "ETt_updateBadge_v2",
+        "operationId": "Utn_updateBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -60385,6 +60461,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -60869,7 +60946,7 @@
         ]
       },
       "delete": {
-        "operationId": "ETt_deleteBadge_v2",
+        "operationId": "Utn_deleteBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -60877,6 +60954,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -61328,14 +61406,15 @@
     },
     "/api/v2/admin/badges/player/{playerId}": {
       "get": {
-        "operationId": "ETt_getPlayerBadges_v2",
+        "operationId": "Utn_getPlayerBadges_v2",
         "parameters": [
           {
             "name": "playerId",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -61656,14 +61735,15 @@
         ]
       },
       "put": {
-        "operationId": "ETt_replacePlayerBadges_v2",
+        "operationId": "Utn_replacePlayerBadges_v2",
         "parameters": [
           {
             "name": "playerId",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -61682,6 +61762,7 @@
                       "properties": {
                         "badgeId": {
                           "type": "integer",
+                          "minimum": 0,
                           "exclusiveMinimum": true
                         },
                         "descriptionOverride": {
@@ -62159,7 +62240,7 @@
     },
     "/api/v2/admin/badges/{id}/assign/{playerId}": {
       "post": {
-        "operationId": "ETt_assignBadge_v2",
+        "operationId": "Utn_assignBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -62167,6 +62248,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -62175,7 +62257,8 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           },
           {
@@ -62632,7 +62715,7 @@
         ]
       },
       "delete": {
-        "operationId": "ETt_unassignBadge_v2",
+        "operationId": "Utn_unassignBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -62640,6 +62723,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -62648,7 +62732,8 @@
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -62959,7 +63044,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/rank": {
       "post": {
-        "operationId": "BTt_rankLeaderboard_v2",
+        "operationId": "tnn_rankLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -62967,6 +63052,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -63450,7 +63536,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/unrank": {
       "post": {
-        "operationId": "BTt_unrankLeaderboard_v2",
+        "operationId": "tnn_unrankLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -63458,6 +63544,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -63920,7 +64007,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/pp": {
       "post": {
-        "operationId": "BTt_recalculatePP_v2",
+        "operationId": "tnn_recalculatePP_v2",
         "parameters": [
           {
             "name": "id",
@@ -63928,6 +64015,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -64254,7 +64342,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/pp-manual": {
       "post": {
-        "operationId": "BTt_setManualPP_v2",
+        "operationId": "tnn_setManualPP_v2",
         "parameters": [
           {
             "name": "id",
@@ -64262,6 +64350,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -64744,7 +64833,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/qualify": {
       "post": {
-        "operationId": "BTt_qualifyLeaderboard_v2",
+        "operationId": "tnn_qualifyLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -64752,6 +64841,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -65210,7 +65300,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/love": {
       "post": {
-        "operationId": "BTt_loveLeaderboard_v2",
+        "operationId": "tnn_loveLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -65218,6 +65308,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -65676,7 +65767,7 @@
     },
     "/api/v2/admin/permissions": {
       "get": {
-        "operationId": "G3_listPermissions_v2",
+        "operationId": "y8_listPermissions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -65753,7 +65844,7 @@
     },
     "/api/v2/admin/scores/{id}": {
       "delete": {
-        "operationId": "KTt_deleteScore_v2",
+        "operationId": "cnn_deleteScore_v2",
         "parameters": [
           {
             "name": "id",
@@ -65761,6 +65852,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -66072,7 +66164,7 @@
     },
     "/api/v2/admin/upload-trust/development-credentials": {
       "post": {
-        "operationId": "Z3_createDevelopmentCredential_v2",
+        "operationId": "C8_createDevelopmentCredential_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -66098,7 +66190,7 @@
                     "nullable": true,
                     "type": "string",
                     "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                   }
                 },
                 "required": [
@@ -66511,7 +66603,7 @@
     },
     "/api/v2/admin/upload-trust/development-credentials/{id}/revoke": {
       "post": {
-        "operationId": "Z3_revokeDevelopmentCredential_v2",
+        "operationId": "C8_revokeDevelopmentCredential_v2",
         "parameters": [
           {
             "name": "id",
@@ -66519,6 +66611,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -66956,7 +67049,7 @@
     },
     "/api/v2/admin/upload-trust/official-builds/{buildId}/revoke": {
       "post": {
-        "operationId": "Z3_revokeOfficialBuild_v2",
+        "operationId": "C8_revokeOfficialBuild_v2",
         "parameters": [
           {
             "name": "buildId",
@@ -67402,7 +67495,7 @@
     },
     "/api/v2/admin/upload-trust/official-builds/compatibility": {
       "post": {
-        "operationId": "Z3_addOfficialBuildCompatibility_v2",
+        "operationId": "C8_addOfficialBuildCompatibility_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -67888,7 +67981,7 @@
         ]
       },
       "get": {
-        "operationId": "Z3_getOfficialBuildCompatibility_v2",
+        "operationId": "C8_getOfficialBuildCompatibility_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -67979,14 +68072,15 @@
     },
     "/api/v2/admin/user/{id}/ban": {
       "post": {
-        "operationId": "oEt_banPlayer_v2",
+        "operationId": "bnn_banPlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -68016,13 +68110,13 @@
                     "description": "Auto-unban date (ISO 8601)",
                     "type": "string",
                     "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                   },
                   "earliestAppealDate": {
                     "description": "Earliest appeal date (ISO 8601)",
                     "type": "string",
                     "format": "date-time",
-                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                    "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                   }
                 },
                 "required": [
@@ -68473,14 +68567,15 @@
         ]
       },
       "get": {
-        "operationId": "oEt_getActiveBan_v2",
+        "operationId": "bnn_getActiveBan_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -68815,14 +68910,15 @@
     },
     "/api/v2/admin/user/{id}/unban": {
       "post": {
-        "operationId": "oEt_unbanPlayer_v2",
+        "operationId": "bnn_unbanPlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -69133,14 +69229,15 @@
     },
     "/api/v2/admin/user/{id}/silence": {
       "post": {
-        "operationId": "oEt_silencePlayer_v2",
+        "operationId": "bnn_silencePlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -69476,14 +69573,15 @@
     },
     "/api/v2/admin/user/{id}/unsilence": {
       "post": {
-        "operationId": "oEt_unsilencePlayer_v2",
+        "operationId": "bnn_unsilencePlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -69794,14 +69892,15 @@
     },
     "/api/v2/admin/user/{id}/role-text": {
       "post": {
-        "operationId": "oEt_updateRoleText_v2",
+        "operationId": "bnn_updateRoleText_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -70132,14 +70231,15 @@
     },
     "/api/v2/admin/user/{id}/reset-country": {
       "post": {
-        "operationId": "oEt_adminResetCountry_v2",
+        "operationId": "bnn_adminResetCountry_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -70471,14 +70571,15 @@
     },
     "/api/v2/admin/user/{id}/permissions": {
       "post": {
-        "operationId": "oEt_updatePermissions_v2",
+        "operationId": "bnn_updatePermissions_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -70819,14 +70920,15 @@
     },
     "/api/v2/admin/user/{id}/merge": {
       "post": {
-        "operationId": "oEt_mergePlayer_v2",
+        "operationId": "bnn_mergePlayer_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -71371,14 +71473,15 @@
     },
     "/api/v2/admin/user/{id}/data": {
       "delete": {
-        "operationId": "oEt_deleteUserData_v2",
+        "operationId": "bnn_deleteUserData_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "format": "int64"
             }
           }
         ],
@@ -71877,7 +71980,7 @@
     },
     "/api/v2/admin/versions": {
       "get": {
-        "operationId": "t6_getVersions_v2",
+        "operationId": "T8_getVersions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -71978,7 +72081,7 @@
         ]
       },
       "post": {
-        "operationId": "t6_createVersion_v2",
+        "operationId": "T8_createVersion_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -72016,6 +72119,7 @@
                     "description": "Minimum upload protocol version",
                     "nullable": true,
                     "type": "integer",
+                    "minimum": 0,
                     "exclusiveMinimum": true
                   }
                 },
@@ -72440,7 +72544,7 @@
     },
     "/api/v2/admin/versions/{id}/whitelist": {
       "post": {
-        "operationId": "t6_updateWhitelist_v2",
+        "operationId": "T8_updateWhitelist_v2",
         "parameters": [
           {
             "name": "id",
@@ -72448,6 +72552,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -72781,7 +72886,7 @@
     },
     "/api/v2/admin/versions/{id}": {
       "delete": {
-        "operationId": "t6_deleteVersion_v2",
+        "operationId": "T8_deleteVersion_v2",
         "parameters": [
           {
             "name": "id",
@@ -72789,6 +72894,7 @@
             "in": "path",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -73100,7 +73206,7 @@
     },
     "/api/v2/user/@me": {
       "get": {
-        "operationId": "lLt_getMe_v2",
+        "operationId": "Mdn_getMe_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -73357,7 +73463,7 @@
     },
     "/api/v2/user/@me/vanity": {
       "get": {
-        "operationId": "lLt_getVanity_v2",
+        "operationId": "Mdn_getVanity_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -73431,7 +73537,7 @@
         ]
       },
       "put": {
-        "operationId": "lLt_claimVanity_v2",
+        "operationId": "Mdn_claimVanity_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -73955,7 +74061,7 @@
     },
     "/api/v2/user/@me/pinned-scores": {
       "put": {
-        "operationId": "lLt_updatePinnedScores_v2",
+        "operationId": "Mdn_updatePinnedScores_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -73972,6 +74078,7 @@
                       "properties": {
                         "scoreId": {
                           "type": "integer",
+                          "minimum": 0,
                           "exclusiveMinimum": true
                         },
                         "comment": {
@@ -74488,7 +74595,7 @@
     },
     "/api/v2/user/@me/profile-customization": {
       "put": {
-        "operationId": "lLt_updateProfileCustomization_v2",
+        "operationId": "Mdn_updateProfileCustomization_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -74521,6 +74628,7 @@
                     "type": "array",
                     "items": {
                       "type": "integer",
+                      "minimum": 0,
                       "exclusiveMinimum": true
                     }
                   },
@@ -75217,7 +75325,7 @@
     },
     "/api/v2/user/@me/profile-customization/style": {
       "put": {
-        "operationId": "lLt_updateProfileCustomizationStyle_v2",
+        "operationId": "Mdn_updateProfileCustomizationStyle_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -75857,7 +75965,7 @@
     },
     "/api/v2/user/@me/profile-customization/background": {
       "post": {
-        "operationId": "lLt_uploadProfileCustomizationBackground_v2",
+        "operationId": "Mdn_uploadProfileCustomizationBackground_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -76478,7 +76586,7 @@
         ]
       },
       "delete": {
-        "operationId": "lLt_resetProfileCustomizationBackground_v2",
+        "operationId": "Mdn_resetProfileCustomizationBackground_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -76905,7 +77013,7 @@
     },
     "/api/v2/user/my-info": {
       "get": {
-        "operationId": "lLt_getMyInfo_v2",
+        "operationId": "Mdn_getMyInfo_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -76979,7 +77087,7 @@
     },
     "/api/v2/user/quest-key": {
       "get": {
-        "operationId": "lLt_getQuestKey_v2",
+        "operationId": "Mdn_getQuestKey_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77111,7 +77219,7 @@
     },
     "/api/v2/user/can-reset-country": {
       "get": {
-        "operationId": "lLt_canResetCountry_v2",
+        "operationId": "Mdn_canResetCountry_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77190,7 +77298,7 @@
     },
     "/api/v2/user/reset-country": {
       "post": {
-        "operationId": "lLt_resetCountry_v2",
+        "operationId": "Mdn_resetCountry_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77499,7 +77607,7 @@
     },
     "/api/v2/user/update-bio": {
       "post": {
-        "operationId": "lLt_updateBio_v2",
+        "operationId": "Mdn_updateBio_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -77828,7 +77936,7 @@
     },
     "/api/v2/user/update-name": {
       "post": {
-        "operationId": "lLt_updateName_v2",
+        "operationId": "Mdn_updateName_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -78158,7 +78266,7 @@
     },
     "/api/v2/user/live-spectating": {
       "post": {
-        "operationId": "lLt_updateLiveSpectating_v2",
+        "operationId": "Mdn_updateLiveSpectating_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -78486,7 +78594,7 @@
     },
     "/api/v2/user/avatar": {
       "post": {
-        "operationId": "lLt_uploadAvatar_v2",
+        "operationId": "Mdn_uploadAvatar_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -78948,223 +79056,9 @@
         ]
       }
     },
-    "/api/v2/user/replay-slots": {
-      "get": {
-        "operationId": "lLt_getReplaySlots_v2",
-        "parameters": [],
-        "responses": {
-          "200": {
-            "description": "Replay slot usage and claimable replays",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "used": {
-                      "type": "number"
-                    },
-                    "limit": {
-                      "type": "number"
-                    },
-                    "slots": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "scoreId": {
-                            "type": "number"
-                          },
-                          "leaderboardId": {
-                            "type": "number"
-                          },
-                          "retentionState": {
-                            "type": "string",
-                            "enum": [
-                              "FREE",
-                              "SUPPORTER",
-                              "ARCHIVED",
-                              "PRUNE_CANDIDATE"
-                            ]
-                          },
-                          "source": {
-                            "type": "string"
-                          },
-                          "releasedAt": {
-                            "nullable": true,
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "scoreId",
-                          "leaderboardId",
-                          "retentionState",
-                          "source",
-                          "releasedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    },
-                    "claimable": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "scoreId": {
-                            "type": "number"
-                          },
-                          "leaderboardId": {
-                            "type": "number"
-                          },
-                          "retentionState": {
-                            "type": "string",
-                            "enum": [
-                              "FREE",
-                              "SUPPORTER",
-                              "ARCHIVED",
-                              "PRUNE_CANDIDATE"
-                            ]
-                          },
-                          "source": {
-                            "type": "string"
-                          },
-                          "releasedAt": {
-                            "nullable": true,
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "scoreId",
-                          "leaderboardId",
-                          "retentionState",
-                          "source",
-                          "releasedAt"
-                        ],
-                        "additionalProperties": false
-                      }
-                    }
-                  },
-                  "required": [
-                    "used",
-                    "limit",
-                    "slots",
-                    "claimable"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        401
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Unauthorized"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "UNAUTHORIZED"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        404
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Not Found"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "NOT_FOUND"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "details": {
-                      "type": "object",
-                      "properties": {
-                        "resource": {
-                          "type": "string"
-                        },
-                        "id": {
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "number"
-                            }
-                          ]
-                        }
-                      },
-                      "required": [
-                        "resource"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "User"
-        ]
-      }
-    },
     "/api/v2/user/patreon/refresh": {
       "post": {
-        "operationId": "lLt_refreshPatreonBenefits_v2",
+        "operationId": "Mdn_refreshPatreonBenefits_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -79442,691 +79336,9 @@
         ]
       }
     },
-    "/api/v2/user/replay-slots/{scoreId}": {
-      "post": {
-        "operationId": "lLt_claimReplaySlot_v2",
-        "parameters": [
-          {
-            "name": "scoreId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": true
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Claim a current-best replay into a replay slot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "scoreId": {
-                      "type": "number"
-                    },
-                    "leaderboardId": {
-                      "type": "number"
-                    },
-                    "retentionState": {
-                      "type": "string",
-                      "enum": [
-                        "FREE",
-                        "SUPPORTER",
-                        "ARCHIVED",
-                        "PRUNE_CANDIDATE"
-                      ]
-                    },
-                    "source": {
-                      "type": "string"
-                    },
-                    "releasedAt": {
-                      "nullable": true,
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "scoreId",
-                    "leaderboardId",
-                    "retentionState",
-                    "source",
-                    "releasedAt"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "VALIDATION_ERROR"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "field": {
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "REQUEST_VALIDATION_ERROR"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "errors": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "path": {
-                                    "type": "string"
-                                  },
-                                  "message": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "path",
-                                  "message"
-                                ],
-                                "additionalProperties": false
-                              }
-                            }
-                          },
-                          "required": [
-                            "errors"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message",
-                        "details"
-                      ],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "INVALID_PATH_PARAMETER"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "errors": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "path": {
-                                    "type": "string"
-                                  },
-                                  "message": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "path",
-                                  "message"
-                                ],
-                                "additionalProperties": false
-                              }
-                            }
-                          },
-                          "required": [
-                            "errors"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message",
-                        "details"
-                      ],
-                      "additionalProperties": false
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        401
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Unauthorized"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "UNAUTHORIZED"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        404
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Not Found"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "NOT_FOUND"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "details": {
-                      "type": "object",
-                      "properties": {
-                        "resource": {
-                          "type": "string"
-                        },
-                        "id": {
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "number"
-                            }
-                          ]
-                        }
-                      },
-                      "required": [
-                        "resource"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "User"
-        ]
-      },
-      "delete": {
-        "operationId": "lLt_releaseReplaySlot_v2",
-        "parameters": [
-          {
-            "name": "scoreId",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "integer",
-              "exclusiveMinimum": true
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "Release a replay slot",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "scoreId": {
-                      "type": "number"
-                    },
-                    "leaderboardId": {
-                      "type": "number"
-                    },
-                    "retentionState": {
-                      "type": "string",
-                      "enum": [
-                        "FREE",
-                        "SUPPORTER",
-                        "ARCHIVED",
-                        "PRUNE_CANDIDATE"
-                      ]
-                    },
-                    "source": {
-                      "type": "string"
-                    },
-                    "releasedAt": {
-                      "nullable": true,
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "scoreId",
-                    "leaderboardId",
-                    "retentionState",
-                    "source",
-                    "releasedAt"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "anyOf": [
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "VALIDATION_ERROR"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "field": {
-                              "type": "string"
-                            }
-                          },
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message"
-                      ],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "REQUEST_VALIDATION_ERROR"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "errors": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "path": {
-                                    "type": "string"
-                                  },
-                                  "message": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "path",
-                                  "message"
-                                ],
-                                "additionalProperties": false
-                              }
-                            }
-                          },
-                          "required": [
-                            "errors"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message",
-                        "details"
-                      ],
-                      "additionalProperties": false
-                    },
-                    {
-                      "type": "object",
-                      "properties": {
-                        "statusCode": {
-                          "type": "number",
-                          "enum": [
-                            400
-                          ]
-                        },
-                        "error": {
-                          "type": "string",
-                          "enum": [
-                            "Bad Request"
-                          ]
-                        },
-                        "code": {
-                          "type": "string",
-                          "enum": [
-                            "INVALID_PATH_PARAMETER"
-                          ]
-                        },
-                        "message": {
-                          "type": "string"
-                        },
-                        "details": {
-                          "type": "object",
-                          "properties": {
-                            "errors": {
-                              "type": "array",
-                              "items": {
-                                "type": "object",
-                                "properties": {
-                                  "path": {
-                                    "type": "string"
-                                  },
-                                  "message": {
-                                    "type": "string"
-                                  }
-                                },
-                                "required": [
-                                  "path",
-                                  "message"
-                                ],
-                                "additionalProperties": false
-                              }
-                            }
-                          },
-                          "required": [
-                            "errors"
-                          ],
-                          "additionalProperties": false
-                        }
-                      },
-                      "required": [
-                        "statusCode",
-                        "error",
-                        "code",
-                        "message",
-                        "details"
-                      ],
-                      "additionalProperties": false
-                    }
-                  ]
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        401
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Unauthorized"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "UNAUTHORIZED"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          },
-          "404": {
-            "description": "Not Found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object",
-                  "properties": {
-                    "statusCode": {
-                      "type": "number",
-                      "enum": [
-                        404
-                      ]
-                    },
-                    "error": {
-                      "type": "string",
-                      "enum": [
-                        "Not Found"
-                      ]
-                    },
-                    "code": {
-                      "type": "string",
-                      "enum": [
-                        "NOT_FOUND"
-                      ]
-                    },
-                    "message": {
-                      "type": "string"
-                    },
-                    "details": {
-                      "type": "object",
-                      "properties": {
-                        "resource": {
-                          "type": "string"
-                        },
-                        "id": {
-                          "anyOf": [
-                            {
-                              "type": "string"
-                            },
-                            {
-                              "type": "number"
-                            }
-                          ]
-                        }
-                      },
-                      "required": [
-                        "resource"
-                      ],
-                      "additionalProperties": false
-                    }
-                  },
-                  "required": [
-                    "statusCode",
-                    "error",
-                    "code",
-                    "message"
-                  ],
-                  "additionalProperties": false
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "User"
-        ]
-      }
-    },
     "/api/v2/user/connections": {
       "get": {
-        "operationId": "lLt_getConnections_v2",
+        "operationId": "Mdn_getConnections_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -80181,7 +79393,7 @@
                         "nullable": true,
                         "type": "string",
                         "format": "date-time",
-                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                        "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                       },
                       "tokenBacked": {
                         "type": "boolean"
@@ -80251,7 +79463,7 @@
     },
     "/api/v2/user/connections/primary": {
       "post": {
-        "operationId": "lLt_switchPrimaryConnection_v2",
+        "operationId": "Mdn_switchPrimaryConnection_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -80736,7 +79948,7 @@
     },
     "/api/v2/user/account-merge/oculus-email/start": {
       "post": {
-        "operationId": "lLt_startOculusEmailMerge_v2",
+        "operationId": "Mdn_startOculusEmailMerge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -80748,7 +79960,7 @@
                   "email": {
                     "type": "string",
                     "format": "email",
-                    "pattern": "^(?!\\.)(?!.*\\.\\.)([A-Za-z0-9_'+\\-\\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
+                    "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$",
                     "description": "Email address to send the one-time code to"
                   }
                 },
@@ -81148,7 +80360,7 @@
     },
     "/api/v2/user/account-merge/oculus-email/verify": {
       "post": {
-        "operationId": "lLt_verifyOculusEmailMerge_v2",
+        "operationId": "Mdn_verifyOculusEmailMerge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -81189,7 +80401,7 @@
                     "expiresAt": {
                       "type": "string",
                       "format": "date-time",
-                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                     },
                     "targetPlayer": {
                       "type": "object",
@@ -81752,7 +80964,7 @@
     },
     "/api/v2/user/account-merge/{challengeId}": {
       "get": {
-        "operationId": "lLt_getAccountMergeChallenge_v2",
+        "operationId": "Mdn_getAccountMergeChallenge_v2",
         "parameters": [
           {
             "name": "challengeId",
@@ -81778,7 +80990,7 @@
                     "expiresAt": {
                       "type": "string",
                       "format": "date-time",
-                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z))$"
+                      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
                     },
                     "targetPlayer": {
                       "type": "object",
@@ -82341,7 +81553,7 @@
     },
     "/api/v2/user/account-merge/{challengeId}/confirm": {
       "post": {
-        "operationId": "lLt_confirmAccountMerge_v2",
+        "operationId": "Mdn_confirmAccountMerge_v2",
         "parameters": [
           {
             "name": "challengeId",
@@ -82866,7 +82078,7 @@
     },
     "/api/v2/user/connections/{provider}": {
       "delete": {
-        "operationId": "lLt_removeConnection_v2",
+        "operationId": "Mdn_removeConnection_v2",
         "parameters": [
           {
             "name": "provider",
@@ -83190,7 +82402,7 @@
     },
     "/api/v1/game/auth": {
       "post": {
-        "operationId": "MRt_authenticate[0]_v1",
+        "operationId": "Qfn_authenticate[0]_v1",
         "parameters": [],
         "responses": {
           "201": {
@@ -83204,7 +82416,7 @@
     },
     "/api/v1/game/leaderboard/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "MRt_getLeaderboard[0]_v1",
+        "operationId": "Qfn_getLeaderboard[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83427,7 +82639,7 @@
     },
     "/api/v1/game/leaderboard/around-friends/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "MRt_getLeaderboardAroundFriends[0]_v1",
+        "operationId": "Qfn_getLeaderboardAroundFriends[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83650,7 +82862,7 @@
     },
     "/api/v1/game/leaderboard/around-country/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "MRt_getLeaderboardAroundCountry[0]_v1",
+        "operationId": "Qfn_getLeaderboardAroundCountry[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83873,7 +83085,7 @@
     },
     "/api/v1/game/leaderboard/around-region/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "MRt_getLeaderboardAroundRegion[0]_v1",
+        "operationId": "Qfn_getLeaderboardAroundRegion[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -84096,7 +83308,7 @@
     },
     "/api/v1/game/leaderboard/around-player/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "MRt_getLeaderboardAroundPlayer[0]_v1",
+        "operationId": "Qfn_getLeaderboardAroundPlayer[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -84135,7 +83347,7 @@
     },
     "/api/v1/game/players": {
       "get": {
-        "operationId": "MRt_getPlayers[0]_v1",
+        "operationId": "Qfn_getPlayers[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -84334,7 +83546,7 @@
     },
     "/api/v1/game/players/around-country": {
       "get": {
-        "operationId": "MRt_getPlayersAroundCountry[0]_v1",
+        "operationId": "Qfn_getPlayersAroundCountry[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -84533,7 +83745,7 @@
     },
     "/api/v1/game/players/around-friends": {
       "get": {
-        "operationId": "MRt_getPlayersAroundFriends[0]_v1",
+        "operationId": "Qfn_getPlayersAroundFriends[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -84732,7 +83944,7 @@
     },
     "/api/v1/game/players/around-region": {
       "get": {
-        "operationId": "MRt_getPlayersAroundRegion[0]_v1",
+        "operationId": "Qfn_getPlayersAroundRegion[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -84931,7 +84143,7 @@
     },
     "/api/v1/game/players/around-player": {
       "get": {
-        "operationId": "MRt_getPlayersAroundPlayer[0]_v1",
+        "operationId": "Qfn_getPlayersAroundPlayer[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -84945,7 +84157,7 @@
     },
     "/api/v1/game/upload": {
       "post": {
-        "operationId": "MRt_uploadScore[0]_v1",
+        "operationId": "Qfn_uploadScore[0]_v1",
         "parameters": [],
         "responses": {
           "201": {
@@ -84959,7 +84171,7 @@
     },
     "/api/v1/game/telemetry/downloadReplay": {
       "get": {
-        "operationId": "MRt_downloadReplay[0]_v1",
+        "operationId": "Qfn_downloadReplay[0]_v1",
         "parameters": [
           {
             "name": "playerId",
@@ -84975,6 +84187,7 @@
             "in": "query",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           }
@@ -85165,7 +84378,7 @@
     },
     "/api/v1/game": {
       "get": {
-        "operationId": "MRt_healthCheck[0]_v1",
+        "operationId": "Qfn_healthCheck[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -85179,7 +84392,7 @@
     },
     "/api.php": {
       "get": {
-        "operationId": "B9_legacyApi",
+        "operationId": "G9_legacyApi",
         "parameters": [
           {
             "name": "function",
@@ -85482,7 +84695,7 @@
     },
     "/api/v1/player/{id}/full": {
       "get": {
-        "operationId": "B9_getPlayerFull[0]_v1",
+        "operationId": "G9_getPlayerFull[0]_v1",
         "parameters": [
           {
             "name": "id",
@@ -85506,7 +84719,7 @@
     },
     "/api/v1/player/{id}/basic": {
       "get": {
-        "operationId": "B9_getPlayerBasic[0]_v1",
+        "operationId": "G9_getPlayerBasic[0]_v1",
         "parameters": [
           {
             "name": "id",
@@ -85530,7 +84743,7 @@
     },
     "/api/v1/player/{id}/scores": {
       "get": {
-        "operationId": "B9_getPlayerScores[0]_v1",
+        "operationId": "G9_getPlayerScores[0]_v1",
         "parameters": [
           {
             "name": "id",
@@ -85580,7 +84793,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           },
@@ -85781,7 +84993,7 @@
     },
     "/api/v1/players": {
       "get": {
-        "operationId": "B9_getPlayers[0]_v1",
+        "operationId": "G9_getPlayers[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -85822,7 +85034,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           },
@@ -85831,7 +85042,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           },
@@ -85840,7 +85050,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           }
@@ -86031,7 +85240,7 @@
     },
     "/api/v1/players/count": {
       "get": {
-        "operationId": "B9_getPlayerCount[0]_v1",
+        "operationId": "G9_getPlayerCount[0]_v1",
         "parameters": [
           {
             "name": "countries",
@@ -86244,7 +85453,7 @@
     },
     "/api/v1/leaderboard/by-id/{id}/info": {
       "get": {
-        "operationId": "B9_getLeaderboardById[0]_v1",
+        "operationId": "G9_getLeaderboardById[0]_v1",
         "parameters": [
           {
             "name": "id",
@@ -86267,7 +85476,7 @@
     },
     "/api/v1/leaderboard/by-hash/{hash}/info": {
       "get": {
-        "operationId": "B9_getLeaderboardByHash[0]_v1",
+        "operationId": "G9_getLeaderboardByHash[0]_v1",
         "parameters": [
           {
             "name": "hash",
@@ -86283,6 +85492,7 @@
             "in": "query",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -86482,7 +85692,7 @@
     },
     "/api/v1/leaderboard/by-id/{id}/scores": {
       "get": {
-        "operationId": "B9_getLeaderboardScoresById[0]_v1",
+        "operationId": "G9_getLeaderboardScoresById[0]_v1",
         "parameters": [
           {
             "name": "id",
@@ -86507,7 +85717,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           },
@@ -86726,7 +85935,7 @@
     },
     "/api/v1/leaderboard/by-hash/{hash}/scores": {
       "get": {
-        "operationId": "B9_getLeaderboardScoresByHash[0]_v1",
+        "operationId": "G9_getLeaderboardScoresByHash[0]_v1",
         "parameters": [
           {
             "name": "hash",
@@ -86751,7 +85960,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           },
@@ -86789,6 +85997,7 @@
             "in": "query",
             "schema": {
               "type": "integer",
+              "minimum": 0,
               "exclusiveMinimum": true
             }
           },
@@ -86988,7 +86197,7 @@
     },
     "/api/v1/leaderboard/get-difficulties/{hash}": {
       "get": {
-        "operationId": "B9_getLeaderboardDifficulties[0]_v1",
+        "operationId": "G9_getLeaderboardDifficulties[0]_v1",
         "parameters": [
           {
             "name": "hash",
@@ -87011,14 +86220,13 @@
     },
     "/api/v1/leaderboards": {
       "get": {
-        "operationId": "B9_getLeaderboards[0]_v1",
+        "operationId": "G9_getLeaderboards[0]_v1",
         "parameters": [
           {
             "name": "verified",
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           },
@@ -87027,7 +86235,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           },
@@ -87036,7 +86243,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           },
@@ -87045,7 +86251,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           },
@@ -87096,7 +86301,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": false,
               "type": "string"
             }
           },
@@ -87123,7 +86327,6 @@
             "required": false,
             "in": "query",
             "schema": {
-              "default": true,
               "type": "string"
             }
           }
@@ -87314,7 +86517,7 @@
     },
     "/api/v1/ranking/requests/top": {
       "get": {
-        "operationId": "B9_getTopRankRequests[0]_v1",
+        "operationId": "G9_getTopRankRequests[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -87328,7 +86531,7 @@
     },
     "/api/v1/ranking/requests/belowTop": {
       "get": {
-        "operationId": "B9_getRankRequestsBelowTop[0]_v1",
+        "operationId": "G9_getRankRequestsBelowTop[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -87342,7 +86545,7 @@
     },
     "/api/v1/ranking/request/{requestId}": {
       "get": {
-        "operationId": "B9_getRankRequest[0]_v1",
+        "operationId": "G9_getRankRequest[0]_v1",
         "parameters": [
           {
             "name": "requestId",
@@ -87365,7 +86568,7 @@
     },
     "/api/v1/ranking/request/by-id/{leaderboardId}": {
       "get": {
-        "operationId": "B9_getRankRequestByLeaderboardId[0]_v1",
+        "operationId": "G9_getRankRequestByLeaderboardId[0]_v1",
         "parameters": [
           {
             "name": "leaderboardId",
