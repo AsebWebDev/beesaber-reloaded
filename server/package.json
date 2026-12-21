@@ -24,7 +24,7 @@
     "drizzle-orm": "^0.45.4",
     "hono": "^4.13.23",
     "openapi-fetch": "^0.17.0",
-    "pg-boss": "^12.40.0",
+    "pg-boss": "^12.41.0",
     "postgres": "^4.2.0",
     "zod": "^4.6.7"
   },
