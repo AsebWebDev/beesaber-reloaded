@@ -3,7 +3,7 @@
   "paths": {
     "/api/v2/health": {
       "get": {
-        "operationId": "w5_getHealth_v2",
+        "operationId": "S5_getHealth_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -17,7 +17,7 @@
     },
     "/api/v2/realms": {
       "get": {
-        "operationId": "C9_getRealms_v2",
+        "operationId": "b9_getRealms_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -119,7 +119,7 @@
     },
     "/api/v2/realms/{id}": {
       "get": {
-        "operationId": "C9_getRealmById_v2",
+        "operationId": "b9_getRealmById_v2",
         "parameters": [
           {
             "name": "id",
@@ -480,12 +480,22 @@
     },
     "/api/v2/realms/{id}/pp-curve": {
       "get": {
-        "operationId": "C9_getRealmPPCurve_v2",
+        "operationId": "b9_getRealmPPCurve_v2",
         "parameters": [
           {
             "name": "id",
             "required": true,
             "in": "path",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "exclusiveMinimum": true
+            }
+          },
+          {
+            "name": "leaderboardId",
+            "required": false,
+            "in": "query",
             "schema": {
               "type": "integer",
               "minimum": 0,
@@ -501,6 +511,12 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "maxPP": {
+                      "type": "number"
+                    },
+                    "maxScore": {
+                      "type": "number"
+                    },
                     "curve": {
                       "type": "array",
                       "items": {
@@ -548,7 +564,7 @@
             }
           },
           "400": {
-            "description": "Bad Request",
+            "description": "Bad Request\n\nBad Request",
             "content": {
               "application/json": {
                 "schema": {
@@ -834,7 +850,7 @@
     },
     "/api/v2/players": {
       "get": {
-        "operationId": "h9_getPlayers_v2",
+        "operationId": "f9_getPlayers_v2",
         "parameters": [
           {
             "name": "page",
@@ -1604,7 +1620,7 @@
     },
     "/api/v2/players/count": {
       "get": {
-        "operationId": "h9_getPlayerCount_v2",
+        "operationId": "f9_getPlayerCount_v2",
         "parameters": [
           {
             "name": "realmId",
@@ -2081,7 +2097,7 @@
     },
     "/api/v2/players/live-ids": {
       "get": {
-        "operationId": "h9_getLivePlayerIdAliases_v2",
+        "operationId": "f9_getLivePlayerIdAliases_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -2296,7 +2312,7 @@
     },
     "/api/v2/players/vanity/{slug}": {
       "get": {
-        "operationId": "h9_getPlayerByVanity_v2",
+        "operationId": "f9_getPlayerByVanity_v2",
         "parameters": [
           {
             "name": "slug",
@@ -3375,7 +3391,7 @@
     },
     "/api/v2/players/{id}": {
       "get": {
-        "operationId": "h9_getPlayer_v2",
+        "operationId": "f9_getPlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -4453,7 +4469,7 @@
     },
     "/api/v2/players/{id}/profile": {
       "get": {
-        "operationId": "h9_getPlayerProfile_v2",
+        "operationId": "f9_getPlayerProfile_v2",
         "parameters": [
           {
             "name": "id",
@@ -5632,7 +5648,7 @@
     },
     "/api/v2/players/{id}/basic": {
       "get": {
-        "operationId": "h9_getPlayerBasic_v2",
+        "operationId": "f9_getPlayerBasic_v2",
         "parameters": [
           {
             "name": "id",
@@ -6103,7 +6119,7 @@
     },
     "/api/v2/players/{id}/history": {
       "get": {
-        "operationId": "h9_getPlayerHistory_v2",
+        "operationId": "f9_getPlayerHistory_v2",
         "parameters": [
           {
             "name": "id",
@@ -6484,7 +6500,7 @@
     },
     "/api/v2/players/{id}/global-history": {
       "get": {
-        "operationId": "h9_getGlobalPlayerHistory_v2",
+        "operationId": "f9_getGlobalPlayerHistory_v2",
         "parameters": [
           {
             "name": "id",
@@ -6792,7 +6808,7 @@
     },
     "/api/v2/players/{id}/scores/hash/{hash}/{mode}/{difficulty}": {
       "get": {
-        "operationId": "h9_getPlayerScoreByHash_v2",
+        "operationId": "f9_getPlayerScoreByHash_v2",
         "parameters": [
           {
             "name": "id",
@@ -7309,7 +7325,7 @@
     },
     "/api/v2/players/{id}/scores": {
       "get": {
-        "operationId": "h9_getPlayerScores_v2",
+        "operationId": "f9_getPlayerScores_v2",
         "parameters": [
           {
             "name": "id",
@@ -8125,7 +8141,7 @@
     },
     "/api/v2/players/{id}/aliases": {
       "get": {
-        "operationId": "Mun_getAliases_v2",
+        "operationId": "Zun_getAliases_v2",
         "parameters": [
           {
             "name": "id",
@@ -8397,7 +8413,7 @@
     },
     "/api/v2/players/{id}/aliases/{aliasId}/disable": {
       "post": {
-        "operationId": "Mun_disableAlias_v2",
+        "operationId": "Zun_disableAlias_v2",
         "parameters": [
           {
             "name": "id",
@@ -8726,7 +8742,7 @@
     },
     "/api/v2/players/{id}/aliases/disable-all": {
       "post": {
-        "operationId": "Mun_disableAllAliases_v2",
+        "operationId": "Zun_disableAllAliases_v2",
         "parameters": [
           {
             "name": "id",
@@ -8983,7 +8999,7 @@
     },
     "/api/v2/player/{id}/relationships": {
       "get": {
-        "operationId": "d9_getRelationships_v2",
+        "operationId": "c9_getRelationships_v2",
         "parameters": [
           {
             "name": "id",
@@ -9476,7 +9492,7 @@
     },
     "/api/v2/player/{id}/follow": {
       "post": {
-        "operationId": "d9_followPlayer_v2",
+        "operationId": "c9_followPlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -9847,7 +9863,7 @@
     },
     "/api/v2/player/{id}/unfollow": {
       "post": {
-        "operationId": "d9_unfollowPlayer_v2",
+        "operationId": "c9_unfollowPlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -10218,7 +10234,7 @@
     },
     "/api/v2/players/{id}/report": {
       "post": {
-        "operationId": "f9_submitProfileReport_v2",
+        "operationId": "l9_submitProfileReport_v2",
         "parameters": [
           {
             "name": "id",
@@ -10705,7 +10721,7 @@
     },
     "/api/v2/leaderboards": {
       "get": {
-        "operationId": "B5_getLeaderboardListings_v2",
+        "operationId": "R5_getLeaderboardListings_v2",
         "parameters": [
           {
             "name": "page",
@@ -11327,7 +11343,7 @@
     },
     "/api/v2/leaderboards/{id}": {
       "get": {
-        "operationId": "B5_getLeaderboardById_v2",
+        "operationId": "R5_getLeaderboardById_v2",
         "parameters": [
           {
             "name": "id",
@@ -11799,7 +11815,7 @@
     },
     "/api/v2/leaderboards/{id}/play-stats": {
       "get": {
-        "operationId": "B5_getLeaderboardPlayStatsById_v2",
+        "operationId": "R5_getLeaderboardPlayStatsById_v2",
         "parameters": [
           {
             "name": "id",
@@ -12187,7 +12203,7 @@
     },
     "/api/v2/leaderboards/{id}/scores": {
       "get": {
-        "operationId": "B5_getLeaderboardScoresById_v2",
+        "operationId": "R5_getLeaderboardScoresById_v2",
         "parameters": [
           {
             "name": "id",
@@ -12815,7 +12831,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}": {
       "get": {
-        "operationId": "B5_getDifficultiesForHash_v2",
+        "operationId": "R5_getDifficultiesForHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -13161,7 +13177,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}/{mode}/{difficulty}": {
       "get": {
-        "operationId": "B5_getLeaderboardByHash_v2",
+        "operationId": "R5_getLeaderboardByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -13653,7 +13669,7 @@
     },
     "/api/v2/leaderboards/hash/{hash}/{mode}/{difficulty}/scores": {
       "get": {
-        "operationId": "B5_getLeaderboardScoresByHash_v2",
+        "operationId": "R5_getLeaderboardScoresByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -14482,7 +14498,7 @@
     },
     "/api/v2/live/tournaments": {
       "get": {
-        "operationId": "T7_listTournaments_v2",
+        "operationId": "S7_listTournaments_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -14598,7 +14614,7 @@
         ]
       },
       "post": {
-        "operationId": "T7_createTournament_v2",
+        "operationId": "S7_createTournament_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -15063,7 +15079,7 @@
     },
     "/api/v2/live/tournaments/options": {
       "get": {
-        "operationId": "T7_getWorkflowOptions_v2",
+        "operationId": "S7_getWorkflowOptions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -15222,7 +15238,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/settings": {
       "get": {
-        "operationId": "T7_getSettings_v2",
+        "operationId": "S7_getSettings_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -15647,7 +15663,7 @@
         ]
       },
       "put": {
-        "operationId": "T7_upsertSettings_v2",
+        "operationId": "S7_upsertSettings_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -16222,7 +16238,7 @@
     },
     "/api/v2/live/player/tournaments": {
       "get": {
-        "operationId": "C7_listPlayerTournaments_v2",
+        "operationId": "b7_listPlayerTournaments_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -16356,7 +16372,7 @@
     },
     "/api/v2/live/player/tournaments/{tournamentId}/rooms": {
       "get": {
-        "operationId": "C7_listPlayerRooms_v2",
+        "operationId": "b7_listPlayerRooms_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -16845,7 +16861,7 @@
     },
     "/api/v2/live/player/tournaments/{tournamentId}/rooms/{matchId}": {
       "get": {
-        "operationId": "C7_getPlayerRoom_v2",
+        "operationId": "b7_getPlayerRoom_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -17457,7 +17473,7 @@
     },
     "/api/v2/live/player/rooms/by-invite-code/{inviteCode}": {
       "get": {
-        "operationId": "C7_getPlayerRoomByInviteCode_v2",
+        "operationId": "b7_getPlayerRoomByInviteCode_v2",
         "parameters": [
           {
             "name": "x-session-key",
@@ -18058,7 +18074,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles": {
       "get": {
-        "operationId": "w7_listRoles_v2",
+        "operationId": "x7_listRoles_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -18431,7 +18447,7 @@
         ]
       },
       "post": {
-        "operationId": "w7_upsertRole_v2",
+        "operationId": "x7_upsertRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -19057,7 +19073,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}": {
       "delete": {
-        "operationId": "w7_deleteRole_v2",
+        "operationId": "x7_deleteRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -19523,7 +19539,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}/assign": {
       "post": {
-        "operationId": "w7_assignRole_v2",
+        "operationId": "x7_assignRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -20008,7 +20024,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/roles/{roleId}/assignments/{playerId}": {
       "delete": {
-        "operationId": "w7_unassignRole_v2",
+        "operationId": "x7_unassignRole_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -20483,7 +20499,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/teams": {
       "get": {
-        "operationId": "w7_listTeams_v2",
+        "operationId": "x7_listTeams_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -20758,7 +20774,7 @@
         ]
       },
       "post": {
-        "operationId": "w7_upsertTeam_v2",
+        "operationId": "x7_upsertTeam_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -21255,7 +21271,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/teams/{teamId}": {
       "delete": {
-        "operationId": "w7_deleteTeam_v2",
+        "operationId": "x7_deleteTeam_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -21721,7 +21737,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/authorized-players": {
       "get": {
-        "operationId": "w7_listAuthorizedPlayers_v2",
+        "operationId": "x7_listAuthorizedPlayers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -22063,7 +22079,7 @@
         ]
       },
       "put": {
-        "operationId": "w7_syncAuthorizedPlayers_v2",
+        "operationId": "x7_syncAuthorizedPlayers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -22702,7 +22718,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms": {
       "get": {
-        "operationId": "x7_listRooms_v2",
+        "operationId": "v7_listRooms_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -23187,7 +23203,7 @@
         ]
       },
       "post": {
-        "operationId": "x7_upsertRoom_v2",
+        "operationId": "v7_upsertRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -23979,7 +23995,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/view": {
       "get": {
-        "operationId": "x7_getRoomsView_v2",
+        "operationId": "v7_getRoomsView_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -24927,7 +24943,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/view": {
       "get": {
-        "operationId": "x7_getRoomView_v2",
+        "operationId": "v7_getRoomView_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -26237,7 +26253,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/members": {
       "put": {
-        "operationId": "x7_setRoomMembers_v2",
+        "operationId": "v7_setRoomMembers_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -27034,7 +27050,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/song": {
       "put": {
-        "operationId": "x7_setRoomSong_v2",
+        "operationId": "v7_setRoomSong_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -27942,7 +27958,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/close": {
       "post": {
-        "operationId": "x7_closeRoom_v2",
+        "operationId": "v7_closeRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -28460,7 +28476,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}": {
       "delete": {
-        "operationId": "x7_deleteRoom_v2",
+        "operationId": "v7_deleteRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -28978,7 +28994,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/start": {
       "post": {
-        "operationId": "b7_startMap_v2",
+        "operationId": "_7_startMap_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -29522,7 +29538,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/return-to-menu": {
       "post": {
-        "operationId": "b7_returnToMenu_v2",
+        "operationId": "_7_returnToMenu_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -30040,7 +30056,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/prompt": {
       "post": {
-        "operationId": "b7_prompt_v2",
+        "operationId": "_7_prompt_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -30607,7 +30623,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/players/{playerId}/bottify": {
       "post": {
-        "operationId": "b7_bottifyPlayer_v2",
+        "operationId": "_7_bottifyPlayer_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -31154,7 +31170,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/rooms/{matchId}/players/{playerId}/unbottify": {
       "post": {
-        "operationId": "b7_unbottifyPlayer_v2",
+        "operationId": "_7_unbottifyPlayer_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -31681,7 +31697,7 @@
     },
     "/api/v2/live/tournaments/{tournamentId}/watch/follow": {
       "post": {
-        "operationId": "b7_followRoom_v2",
+        "operationId": "_7_followRoom_v2",
         "parameters": [
           {
             "name": "tournamentId",
@@ -32209,7 +32225,7 @@
     },
     "/api/v2/maps": {
       "get": {
-        "operationId": "N7_getMapListings_v2",
+        "operationId": "A7_getMapListings_v2",
         "parameters": [
           {
             "name": "page",
@@ -32832,7 +32848,7 @@
     },
     "/api/v2/maps/hash/{hash}": {
       "get": {
-        "operationId": "N7_getMapByHash_v2",
+        "operationId": "A7_getMapByHash_v2",
         "parameters": [
           {
             "name": "hash",
@@ -33306,7 +33322,7 @@
     },
     "/api/v2/maps/{id}": {
       "get": {
-        "operationId": "N7_getMapById_v2",
+        "operationId": "A7_getMapById_v2",
         "parameters": [
           {
             "name": "id",
@@ -34498,7 +34514,7 @@
     },
     "/api/v2/auth/steam": {
       "get": {
-        "operationId": "fin_steamLogin_v2",
+        "operationId": "Ain_steamLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -34780,7 +34796,7 @@
     },
     "/api/v2/auth/steam/callback": {
       "get": {
-        "operationId": "fin_steamCallback_v2",
+        "operationId": "Ain_steamCallback_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -34794,7 +34810,7 @@
     },
     "/api/v2/auth/patreon": {
       "get": {
-        "operationId": "fin_patreonLogin_v2",
+        "operationId": "Ain_patreonLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -35065,7 +35081,7 @@
     },
     "/api/v2/auth/patreon/callback": {
       "get": {
-        "operationId": "fin_patreonCallback_v2",
+        "operationId": "Ain_patreonCallback_v2",
         "parameters": [
           {
             "name": "code",
@@ -35276,7 +35292,7 @@
     },
     "/api/v2/auth/discord": {
       "get": {
-        "operationId": "fin_discordLogin_v2",
+        "operationId": "Ain_discordLogin_v2",
         "parameters": [
           {
             "name": "intent",
@@ -35547,7 +35563,7 @@
     },
     "/api/v2/auth/discord/callback": {
       "get": {
-        "operationId": "fin_discordCallback_v2",
+        "operationId": "Ain_discordCallback_v2",
         "parameters": [
           {
             "name": "code",
@@ -35758,7 +35774,7 @@
     },
     "/api/v2/auth/token": {
       "get": {
-        "operationId": "fin_getToken_v2",
+        "operationId": "Ain_getToken_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -35828,7 +35844,7 @@
     },
     "/api/v2/auth/email/start": {
       "post": {
-        "operationId": "fin_startEmailLogin_v2",
+        "operationId": "Ain_startEmailLogin_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -36240,7 +36256,7 @@
     },
     "/api/v2/auth/email/verify": {
       "post": {
-        "operationId": "fin_verifyEmailLogin_v2",
+        "operationId": "Ain_verifyEmailLogin_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -36694,7 +36710,7 @@
     },
     "/api/v2/auth/logout": {
       "post": {
-        "operationId": "fin_logout_v2",
+        "operationId": "Ain_logout_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -36900,7 +36916,7 @@
     },
     "/api/v2/auth/signup/start": {
       "post": {
-        "operationId": "h5_startSignup_v2",
+        "operationId": "p5_startSignup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -37312,7 +37328,7 @@
     },
     "/api/v2/auth/signup/complete": {
       "post": {
-        "operationId": "h5_completeSignup_v2",
+        "operationId": "p5_completeSignup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -37771,7 +37787,7 @@
     },
     "/api/v2/auth/password/login": {
       "post": {
-        "operationId": "h5_loginWithPassword_v2",
+        "operationId": "p5_loginWithPassword_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38075,7 +38091,7 @@
     },
     "/api/v2/auth/password/reset/start": {
       "post": {
-        "operationId": "h5_startPasswordReset_v2",
+        "operationId": "p5_startPasswordReset_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38487,7 +38503,7 @@
     },
     "/api/v2/auth/password/reset/complete": {
       "post": {
-        "operationId": "h5_completePasswordReset_v2",
+        "operationId": "p5_completePasswordReset_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -38939,7 +38955,7 @@
     },
     "/api/v2/auth/password/credential": {
       "get": {
-        "operationId": "h5_getPasswordCredential_v2",
+        "operationId": "p5_getPasswordCredential_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -39024,7 +39040,7 @@
     },
     "/api/v2/auth/password/setup/start": {
       "post": {
-        "operationId": "h5_startPasswordSetup_v2",
+        "operationId": "p5_startPasswordSetup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -39436,7 +39452,7 @@
     },
     "/api/v2/auth/password/setup/complete": {
       "post": {
-        "operationId": "h5_completePasswordSetup_v2",
+        "operationId": "p5_completePasswordSetup_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -39864,7 +39880,7 @@
     },
     "/api/v2/auth/password/change": {
       "post": {
-        "operationId": "h5_changePassword_v2",
+        "operationId": "p5_changePassword_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -40281,7 +40297,7 @@
     },
     "/api/v2/auth/passkey/register/options": {
       "post": {
-        "operationId": "u5_startRegistration_v2",
+        "operationId": "c5_startRegistration_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -40543,7 +40559,7 @@
     },
     "/api/v2/auth/passkey/register/verify": {
       "post": {
-        "operationId": "u5_verifyRegistration_v2",
+        "operationId": "c5_verifyRegistration_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -40971,7 +40987,7 @@
     },
     "/api/v2/auth/passkey/login/options": {
       "post": {
-        "operationId": "u5_startAuthentication_v2",
+        "operationId": "c5_startAuthentication_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -41184,7 +41200,7 @@
     },
     "/api/v2/auth/passkey/login/verify": {
       "post": {
-        "operationId": "u5_verifyAuthentication_v2",
+        "operationId": "c5_verifyAuthentication_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -41621,7 +41637,7 @@
     },
     "/api/v2/auth/passkeys": {
       "get": {
-        "operationId": "u5_listPasskeys_v2",
+        "operationId": "c5_listPasskeys_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -41724,7 +41740,7 @@
     },
     "/api/v2/auth/passkeys/{id}": {
       "patch": {
-        "operationId": "u5_renamePasskey_v2",
+        "operationId": "c5_renamePasskey_v2",
         "parameters": [
           {
             "name": "id",
@@ -42065,7 +42081,7 @@
         ]
       },
       "delete": {
-        "operationId": "u5_deletePasskey_v2",
+        "operationId": "c5_deletePasskey_v2",
         "parameters": [
           {
             "name": "id",
@@ -42388,7 +42404,7 @@
     },
     "/api/v2/auth/device/start": {
       "post": {
-        "operationId": "l5_startDeviceLogin_v2",
+        "operationId": "s5_startDeviceLogin_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -42599,7 +42615,7 @@
     },
     "/api/v2/auth/device/status": {
       "get": {
-        "operationId": "l5_getDeviceLoginStatus_v2",
+        "operationId": "s5_getDeviceLoginStatus_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -42674,7 +42690,7 @@
     },
     "/api/v2/oauth/authorize/info": {
       "get": {
-        "operationId": "c9_getAuthorizeInfo_v2",
+        "operationId": "a9_getAuthorizeInfo_v2",
         "parameters": [
           {
             "name": "client_id",
@@ -42995,7 +43011,7 @@
     },
     "/api/v2/oauth/authorize/approve": {
       "post": {
-        "operationId": "c9_approveAuthorization_v2",
+        "operationId": "a9_approveAuthorization_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -43292,7 +43308,7 @@
     },
     "/api/v2/oauth/token": {
       "post": {
-        "operationId": "c9_token_v2",
+        "operationId": "a9_token_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -43637,7 +43653,7 @@
     },
     "/api/v2/oauth/userinfo": {
       "get": {
-        "operationId": "c9_userinfo_v2",
+        "operationId": "a9_userinfo_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -43759,7 +43775,7 @@
     },
     "/api/v2/oauth/clients": {
       "get": {
-        "operationId": "a9_listClients_v2",
+        "operationId": "n9_listClients_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -43867,7 +43883,7 @@
         ]
       },
       "post": {
-        "operationId": "a9_createClient_v2",
+        "operationId": "n9_createClient_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -44199,7 +44215,7 @@
     },
     "/api/v2/oauth/clients/{id}": {
       "patch": {
-        "operationId": "a9_updateClient_v2",
+        "operationId": "n9_updateClient_v2",
         "parameters": [
           {
             "name": "id",
@@ -44637,7 +44653,7 @@
         ]
       },
       "delete": {
-        "operationId": "a9_revokeClient_v2",
+        "operationId": "n9_revokeClient_v2",
         "parameters": [
           {
             "name": "id",
@@ -45009,7 +45025,7 @@
     },
     "/api/v2/oauth/clients/{id}/rotate-secret": {
       "post": {
-        "operationId": "a9_rotateSecret_v2",
+        "operationId": "n9_rotateSecret_v2",
         "parameters": [
           {
             "name": "id",
@@ -45382,7 +45398,7 @@
     },
     "/api/v2/game/auth": {
       "post": {
-        "operationId": "Dan_authenticate_v2",
+        "operationId": "Gan_authenticate_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -46002,7 +46018,7 @@
     "/api/v2/game/upload": {
       "post": {
         "description": "Requires a game session. Lower or duplicate scores are accepted when otherwise valid.",
-        "operationId": "Dan_uploadScore_v2",
+        "operationId": "Gan_uploadScore_v2",
         "parameters": [
           {
             "name": "x-upload-version-hash",
@@ -46620,7 +46636,7 @@
     },
     "/api/v2/game/realms": {
       "put": {
-        "operationId": "Dan_setActiveRealms_v2",
+        "operationId": "Gan_setActiveRealms_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -47031,7 +47047,7 @@
     },
     "/api/v2/game/official-builds": {
       "post": {
-        "operationId": "_5_registerOfficialBuild_v2",
+        "operationId": "h5_registerOfficialBuild_v2",
         "parameters": [
           {
             "name": "Authorization",
@@ -47683,7 +47699,7 @@
     },
     "/api/v2/ranking/requests": {
       "get": {
-        "operationId": "x9_getRequests_v2",
+        "operationId": "v9_getRequests_v2",
         "parameters": [
           {
             "name": "page",
@@ -48234,7 +48250,7 @@
         ]
       },
       "post": {
-        "operationId": "x9_createRequest_v2",
+        "operationId": "v9_createRequest_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -49318,7 +49334,7 @@
     },
     "/api/v2/ranking/requests/{id}": {
       "get": {
-        "operationId": "x9_getRequestById_v2",
+        "operationId": "v9_getRequestById_v2",
         "parameters": [
           {
             "name": "id",
@@ -50242,7 +50258,7 @@
         ]
       },
       "put": {
-        "operationId": "x9_replaceRequest_v2",
+        "operationId": "v9_replaceRequest_v2",
         "parameters": [
           {
             "name": "id",
@@ -51337,7 +51353,7 @@
     },
     "/api/v2/ranking/requests/unrank": {
       "post": {
-        "operationId": "x9_createUnrankRequest_v2",
+        "operationId": "v9_createUnrankRequest_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -52421,7 +52437,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/vote": {
       "post": {
-        "operationId": "x9_rtVote_v2",
+        "operationId": "v9_rtVote_v2",
         "parameters": [
           {
             "name": "id",
@@ -52769,7 +52785,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/comment": {
       "post": {
-        "operationId": "x9_rtComment_v2",
+        "operationId": "v9_rtComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -53115,7 +53131,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/vote": {
       "post": {
-        "operationId": "x9_qatVote_v2",
+        "operationId": "v9_qatVote_v2",
         "parameters": [
           {
             "name": "id",
@@ -53464,7 +53480,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/comment": {
       "post": {
-        "operationId": "x9_qatComment_v2",
+        "operationId": "v9_qatComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -53810,7 +53826,7 @@
     },
     "/api/v2/ranking/requests/{id}/rt/comment/{commentId}": {
       "delete": {
-        "operationId": "x9_rtDeleteComment_v2",
+        "operationId": "v9_rtDeleteComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -54201,7 +54217,7 @@
         ]
       },
       "patch": {
-        "operationId": "x9_rtEditComment_v2",
+        "operationId": "v9_rtEditComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -54609,7 +54625,7 @@
     },
     "/api/v2/ranking/requests/{id}/qat/comment/{commentId}": {
       "delete": {
-        "operationId": "x9_qatDeleteComment_v2",
+        "operationId": "v9_qatDeleteComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -55000,7 +55016,7 @@
         ]
       },
       "patch": {
-        "operationId": "x9_qatEditComment_v2",
+        "operationId": "v9_qatEditComment_v2",
         "parameters": [
           {
             "name": "id",
@@ -55408,7 +55424,7 @@
     },
     "/api/v2/ranking/requests/{id}/qualify": {
       "post": {
-        "operationId": "x9_qualify_v2",
+        "operationId": "v9_qualify_v2",
         "parameters": [
           {
             "name": "id",
@@ -55751,7 +55767,7 @@
     },
     "/api/v2/ranking/requests/{id}/deny": {
       "post": {
-        "operationId": "x9_deny_v2",
+        "operationId": "v9_deny_v2",
         "parameters": [
           {
             "name": "id",
@@ -56094,7 +56110,7 @@
     },
     "/api/v2/ranking/requests/{id}/approve": {
       "post": {
-        "operationId": "x9_approve_v2",
+        "operationId": "v9_approve_v2",
         "parameters": [
           {
             "name": "id",
@@ -56437,7 +56453,7 @@
     },
     "/api/v2/scores/{id}": {
       "get": {
-        "operationId": "D9_getScore_v2",
+        "operationId": "E9_getScore_v2",
         "parameters": [
           {
             "name": "id",
@@ -57681,7 +57697,7 @@
     },
     "/api/v2/scores/{id}/history": {
       "get": {
-        "operationId": "D9_getScoreHistory_v2",
+        "operationId": "E9_getScoreHistory_v2",
         "parameters": [
           {
             "name": "id",
@@ -58425,7 +58441,7 @@
     },
     "/api/v2/scores/{id}/replay": {
       "get": {
-        "operationId": "D9_downloadReplay_v2",
+        "operationId": "E9_downloadReplay_v2",
         "parameters": [
           {
             "name": "id",
@@ -58913,7 +58929,7 @@
     },
     "/api/v2/scores/{id}/stats": {
       "get": {
-        "operationId": "D9_getScoreStats_v2",
+        "operationId": "E9_getScoreStats_v2",
         "parameters": [
           {
             "name": "id",
@@ -59938,7 +59954,7 @@
     },
     "/api/v2/admin/badges": {
       "get": {
-        "operationId": "Utn_getAllBadges_v2",
+        "operationId": "snn_getAllBadges_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -60027,7 +60043,7 @@
         ]
       },
       "post": {
-        "operationId": "Utn_createBadge_v2",
+        "operationId": "snn_createBadge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -60453,7 +60469,7 @@
     },
     "/api/v2/admin/badges/{id}": {
       "put": {
-        "operationId": "Utn_updateBadge_v2",
+        "operationId": "snn_updateBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -60946,7 +60962,7 @@
         ]
       },
       "delete": {
-        "operationId": "Utn_deleteBadge_v2",
+        "operationId": "snn_deleteBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -61406,7 +61422,7 @@
     },
     "/api/v2/admin/badges/player/{playerId}": {
       "get": {
-        "operationId": "Utn_getPlayerBadges_v2",
+        "operationId": "snn_getPlayerBadges_v2",
         "parameters": [
           {
             "name": "playerId",
@@ -61735,7 +61751,7 @@
         ]
       },
       "put": {
-        "operationId": "Utn_replacePlayerBadges_v2",
+        "operationId": "snn_replacePlayerBadges_v2",
         "parameters": [
           {
             "name": "playerId",
@@ -62240,7 +62256,7 @@
     },
     "/api/v2/admin/badges/{id}/assign/{playerId}": {
       "post": {
-        "operationId": "Utn_assignBadge_v2",
+        "operationId": "snn_assignBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -62715,7 +62731,7 @@
         ]
       },
       "delete": {
-        "operationId": "Utn_unassignBadge_v2",
+        "operationId": "snn_unassignBadge_v2",
         "parameters": [
           {
             "name": "id",
@@ -63044,7 +63060,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/rank": {
       "post": {
-        "operationId": "tnn_rankLeaderboard_v2",
+        "operationId": "ynn_rankLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -63536,7 +63552,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/unrank": {
       "post": {
-        "operationId": "tnn_unrankLeaderboard_v2",
+        "operationId": "ynn_unrankLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -64007,7 +64023,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/pp": {
       "post": {
-        "operationId": "tnn_recalculatePP_v2",
+        "operationId": "ynn_recalculatePP_v2",
         "parameters": [
           {
             "name": "id",
@@ -64342,7 +64358,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/pp-manual": {
       "post": {
-        "operationId": "tnn_setManualPP_v2",
+        "operationId": "ynn_setManualPP_v2",
         "parameters": [
           {
             "name": "id",
@@ -64833,7 +64849,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/qualify": {
       "post": {
-        "operationId": "tnn_qualifyLeaderboard_v2",
+        "operationId": "ynn_qualifyLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -65300,7 +65316,7 @@
     },
     "/api/v2/admin/leaderboards/{id}/love": {
       "post": {
-        "operationId": "tnn_loveLeaderboard_v2",
+        "operationId": "ynn_loveLeaderboard_v2",
         "parameters": [
           {
             "name": "id",
@@ -65767,7 +65783,7 @@
     },
     "/api/v2/admin/permissions": {
       "get": {
-        "operationId": "y8_listPermissions_v2",
+        "operationId": "_8_listPermissions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -65844,7 +65860,7 @@
     },
     "/api/v2/admin/scores/{id}": {
       "delete": {
-        "operationId": "cnn_deleteScore_v2",
+        "operationId": "Enn_deleteScore_v2",
         "parameters": [
           {
             "name": "id",
@@ -66164,7 +66180,7 @@
     },
     "/api/v2/admin/upload-trust/development-credentials": {
       "post": {
-        "operationId": "C8_createDevelopmentCredential_v2",
+        "operationId": "x8_createDevelopmentCredential_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -66603,7 +66619,7 @@
     },
     "/api/v2/admin/upload-trust/development-credentials/{id}/revoke": {
       "post": {
-        "operationId": "C8_revokeDevelopmentCredential_v2",
+        "operationId": "x8_revokeDevelopmentCredential_v2",
         "parameters": [
           {
             "name": "id",
@@ -67049,7 +67065,7 @@
     },
     "/api/v2/admin/upload-trust/official-builds/{buildId}/revoke": {
       "post": {
-        "operationId": "C8_revokeOfficialBuild_v2",
+        "operationId": "x8_revokeOfficialBuild_v2",
         "parameters": [
           {
             "name": "buildId",
@@ -67495,7 +67511,7 @@
     },
     "/api/v2/admin/upload-trust/official-builds/compatibility": {
       "post": {
-        "operationId": "C8_addOfficialBuildCompatibility_v2",
+        "operationId": "x8_addOfficialBuildCompatibility_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -67981,7 +67997,7 @@
         ]
       },
       "get": {
-        "operationId": "C8_getOfficialBuildCompatibility_v2",
+        "operationId": "x8_getOfficialBuildCompatibility_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -68072,7 +68088,7 @@
     },
     "/api/v2/admin/user/{id}/ban": {
       "post": {
-        "operationId": "bnn_banPlayer_v2",
+        "operationId": "Rnn_banPlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -68567,7 +68583,7 @@
         ]
       },
       "get": {
-        "operationId": "bnn_getActiveBan_v2",
+        "operationId": "Rnn_getActiveBan_v2",
         "parameters": [
           {
             "name": "id",
@@ -68910,7 +68926,7 @@
     },
     "/api/v2/admin/user/{id}/unban": {
       "post": {
-        "operationId": "bnn_unbanPlayer_v2",
+        "operationId": "Rnn_unbanPlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -69229,7 +69245,7 @@
     },
     "/api/v2/admin/user/{id}/silence": {
       "post": {
-        "operationId": "bnn_silencePlayer_v2",
+        "operationId": "Rnn_silencePlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -69573,7 +69589,7 @@
     },
     "/api/v2/admin/user/{id}/unsilence": {
       "post": {
-        "operationId": "bnn_unsilencePlayer_v2",
+        "operationId": "Rnn_unsilencePlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -69892,7 +69908,7 @@
     },
     "/api/v2/admin/user/{id}/role-text": {
       "post": {
-        "operationId": "bnn_updateRoleText_v2",
+        "operationId": "Rnn_updateRoleText_v2",
         "parameters": [
           {
             "name": "id",
@@ -70231,7 +70247,7 @@
     },
     "/api/v2/admin/user/{id}/reset-country": {
       "post": {
-        "operationId": "bnn_adminResetCountry_v2",
+        "operationId": "Rnn_adminResetCountry_v2",
         "parameters": [
           {
             "name": "id",
@@ -70571,7 +70587,7 @@
     },
     "/api/v2/admin/user/{id}/permissions": {
       "post": {
-        "operationId": "bnn_updatePermissions_v2",
+        "operationId": "Rnn_updatePermissions_v2",
         "parameters": [
           {
             "name": "id",
@@ -70920,7 +70936,7 @@
     },
     "/api/v2/admin/user/{id}/merge": {
       "post": {
-        "operationId": "bnn_mergePlayer_v2",
+        "operationId": "Rnn_mergePlayer_v2",
         "parameters": [
           {
             "name": "id",
@@ -71473,7 +71489,7 @@
     },
     "/api/v2/admin/user/{id}/data": {
       "delete": {
-        "operationId": "bnn_deleteUserData_v2",
+        "operationId": "Rnn_deleteUserData_v2",
         "parameters": [
           {
             "name": "id",
@@ -71980,7 +71996,7 @@
     },
     "/api/v2/admin/versions": {
       "get": {
-        "operationId": "T8_getVersions_v2",
+        "operationId": "C8_getVersions_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -72081,7 +72097,7 @@
         ]
       },
       "post": {
-        "operationId": "T8_createVersion_v2",
+        "operationId": "C8_createVersion_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -72544,7 +72560,7 @@
     },
     "/api/v2/admin/versions/{id}/whitelist": {
       "post": {
-        "operationId": "T8_updateWhitelist_v2",
+        "operationId": "C8_updateWhitelist_v2",
         "parameters": [
           {
             "name": "id",
@@ -72886,7 +72902,7 @@
     },
     "/api/v2/admin/versions/{id}": {
       "delete": {
-        "operationId": "T8_deleteVersion_v2",
+        "operationId": "C8_deleteVersion_v2",
         "parameters": [
           {
             "name": "id",
@@ -73206,8 +73222,20 @@
     },
     "/api/v2/user/@me": {
       "get": {
-        "operationId": "Mdn_getMe_v2",
-        "parameters": [],
+        "operationId": "efn_getMe_v2",
+        "parameters": [
+          {
+            "name": "realmId",
+            "required": false,
+            "in": "query",
+            "schema": {
+              "description": "Realm ID (defaults to the active realm)",
+              "type": "integer",
+              "minimum": 0
+            },
+            "description": "Realm ID (defaults to the active realm)"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Current authenticated player profile",
@@ -73353,6 +73381,183 @@
               }
             }
           },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "number",
+                          "enum": [
+                            400
+                          ]
+                        },
+                        "error": {
+                          "type": "string",
+                          "enum": [
+                            "Bad Request"
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "VALIDATION_ERROR"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "field": {
+                              "type": "string"
+                            }
+                          },
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "statusCode",
+                        "error",
+                        "code",
+                        "message"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "number",
+                          "enum": [
+                            400
+                          ]
+                        },
+                        "error": {
+                          "type": "string",
+                          "enum": [
+                            "Bad Request"
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "REQUEST_VALIDATION_ERROR"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "message"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "statusCode",
+                        "error",
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "statusCode": {
+                          "type": "number",
+                          "enum": [
+                            400
+                          ]
+                        },
+                        "error": {
+                          "type": "string",
+                          "enum": [
+                            "Bad Request"
+                          ]
+                        },
+                        "code": {
+                          "type": "string",
+                          "enum": [
+                            "INVALID_PATH_PARAMETER"
+                          ]
+                        },
+                        "message": {
+                          "type": "string"
+                        },
+                        "details": {
+                          "type": "object",
+                          "properties": {
+                            "errors": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "path": {
+                                    "type": "string"
+                                  },
+                                  "message": {
+                                    "type": "string"
+                                  }
+                                },
+                                "required": [
+                                  "path",
+                                  "message"
+                                ],
+                                "additionalProperties": false
+                              }
+                            }
+                          },
+                          "required": [
+                            "errors"
+                          ],
+                          "additionalProperties": false
+                        }
+                      },
+                      "required": [
+                        "statusCode",
+                        "error",
+                        "code",
+                        "message",
+                        "details"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "401": {
             "description": "Unauthorized",
             "content": {
@@ -73463,7 +73668,7 @@
     },
     "/api/v2/user/@me/vanity": {
       "get": {
-        "operationId": "Mdn_getVanity_v2",
+        "operationId": "efn_getVanity_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -73537,7 +73742,7 @@
         ]
       },
       "put": {
-        "operationId": "Mdn_claimVanity_v2",
+        "operationId": "efn_claimVanity_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -74061,7 +74266,7 @@
     },
     "/api/v2/user/@me/pinned-scores": {
       "put": {
-        "operationId": "Mdn_updatePinnedScores_v2",
+        "operationId": "efn_updatePinnedScores_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -74595,7 +74800,7 @@
     },
     "/api/v2/user/@me/profile-customization": {
       "put": {
-        "operationId": "Mdn_updateProfileCustomization_v2",
+        "operationId": "efn_updateProfileCustomization_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -75325,7 +75530,7 @@
     },
     "/api/v2/user/@me/profile-customization/style": {
       "put": {
-        "operationId": "Mdn_updateProfileCustomizationStyle_v2",
+        "operationId": "efn_updateProfileCustomizationStyle_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -75965,7 +76170,7 @@
     },
     "/api/v2/user/@me/profile-customization/background": {
       "post": {
-        "operationId": "Mdn_uploadProfileCustomizationBackground_v2",
+        "operationId": "efn_uploadProfileCustomizationBackground_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -76586,7 +76791,7 @@
         ]
       },
       "delete": {
-        "operationId": "Mdn_resetProfileCustomizationBackground_v2",
+        "operationId": "efn_resetProfileCustomizationBackground_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77013,7 +77218,7 @@
     },
     "/api/v2/user/my-info": {
       "get": {
-        "operationId": "Mdn_getMyInfo_v2",
+        "operationId": "efn_getMyInfo_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77087,7 +77292,7 @@
     },
     "/api/v2/user/quest-key": {
       "get": {
-        "operationId": "Mdn_getQuestKey_v2",
+        "operationId": "efn_getQuestKey_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77219,7 +77424,7 @@
     },
     "/api/v2/user/can-reset-country": {
       "get": {
-        "operationId": "Mdn_canResetCountry_v2",
+        "operationId": "efn_canResetCountry_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77298,7 +77503,7 @@
     },
     "/api/v2/user/reset-country": {
       "post": {
-        "operationId": "Mdn_resetCountry_v2",
+        "operationId": "efn_resetCountry_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -77607,7 +77812,7 @@
     },
     "/api/v2/user/update-bio": {
       "post": {
-        "operationId": "Mdn_updateBio_v2",
+        "operationId": "efn_updateBio_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -77936,7 +78141,7 @@
     },
     "/api/v2/user/update-name": {
       "post": {
-        "operationId": "Mdn_updateName_v2",
+        "operationId": "efn_updateName_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -78266,7 +78471,7 @@
     },
     "/api/v2/user/live-spectating": {
       "post": {
-        "operationId": "Mdn_updateLiveSpectating_v2",
+        "operationId": "efn_updateLiveSpectating_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -78594,7 +78799,7 @@
     },
     "/api/v2/user/avatar": {
       "post": {
-        "operationId": "Mdn_uploadAvatar_v2",
+        "operationId": "efn_uploadAvatar_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -79058,7 +79263,7 @@
     },
     "/api/v2/user/patreon/refresh": {
       "post": {
-        "operationId": "Mdn_refreshPatreonBenefits_v2",
+        "operationId": "efn_refreshPatreonBenefits_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -79338,7 +79543,7 @@
     },
     "/api/v2/user/connections": {
       "get": {
-        "operationId": "Mdn_getConnections_v2",
+        "operationId": "efn_getConnections_v2",
         "parameters": [],
         "responses": {
           "200": {
@@ -79463,7 +79668,7 @@
     },
     "/api/v2/user/connections/primary": {
       "post": {
-        "operationId": "Mdn_switchPrimaryConnection_v2",
+        "operationId": "efn_switchPrimaryConnection_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -79948,7 +80153,7 @@
     },
     "/api/v2/user/account-merge/oculus-email/start": {
       "post": {
-        "operationId": "Mdn_startOculusEmailMerge_v2",
+        "operationId": "efn_startOculusEmailMerge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -80360,7 +80565,7 @@
     },
     "/api/v2/user/account-merge/oculus-email/verify": {
       "post": {
-        "operationId": "Mdn_verifyOculusEmailMerge_v2",
+        "operationId": "efn_verifyOculusEmailMerge_v2",
         "parameters": [],
         "requestBody": {
           "required": true,
@@ -80964,7 +81169,7 @@
     },
     "/api/v2/user/account-merge/{challengeId}": {
       "get": {
-        "operationId": "Mdn_getAccountMergeChallenge_v2",
+        "operationId": "efn_getAccountMergeChallenge_v2",
         "parameters": [
           {
             "name": "challengeId",
@@ -81553,7 +81758,7 @@
     },
     "/api/v2/user/account-merge/{challengeId}/confirm": {
       "post": {
-        "operationId": "Mdn_confirmAccountMerge_v2",
+        "operationId": "efn_confirmAccountMerge_v2",
         "parameters": [
           {
             "name": "challengeId",
@@ -82078,7 +82283,7 @@
     },
     "/api/v2/user/connections/{provider}": {
       "delete": {
-        "operationId": "Mdn_removeConnection_v2",
+        "operationId": "efn_removeConnection_v2",
         "parameters": [
           {
             "name": "provider",
@@ -82402,7 +82607,7 @@
     },
     "/api/v1/game/auth": {
       "post": {
-        "operationId": "Qfn_authenticate[0]_v1",
+        "operationId": "bpn_authenticate[0]_v1",
         "parameters": [],
         "responses": {
           "201": {
@@ -82416,7 +82621,7 @@
     },
     "/api/v1/game/leaderboard/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "Qfn_getLeaderboard[0]_v1",
+        "operationId": "bpn_getLeaderboard[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -82639,7 +82844,7 @@
     },
     "/api/v1/game/leaderboard/around-friends/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "Qfn_getLeaderboardAroundFriends[0]_v1",
+        "operationId": "bpn_getLeaderboardAroundFriends[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -82862,7 +83067,7 @@
     },
     "/api/v1/game/leaderboard/around-country/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "Qfn_getLeaderboardAroundCountry[0]_v1",
+        "operationId": "bpn_getLeaderboardAroundCountry[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83085,7 +83290,7 @@
     },
     "/api/v1/game/leaderboard/around-region/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "Qfn_getLeaderboardAroundRegion[0]_v1",
+        "operationId": "bpn_getLeaderboardAroundRegion[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83308,7 +83513,7 @@
     },
     "/api/v1/game/leaderboard/around-player/{songHash}/mode/{mode}/difficulty/{difficulty}": {
       "get": {
-        "operationId": "Qfn_getLeaderboardAroundPlayer[0]_v1",
+        "operationId": "bpn_getLeaderboardAroundPlayer[0]_v1",
         "parameters": [
           {
             "name": "songHash",
@@ -83347,7 +83552,7 @@
     },
     "/api/v1/game/players": {
       "get": {
-        "operationId": "Qfn_getPlayers[0]_v1",
+        "operationId": "bpn_getPlayers[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -83546,7 +83751,7 @@
     },
     "/api/v1/game/players/around-country": {
       "get": {
-        "operationId": "Qfn_getPlayersAroundCountry[0]_v1",
+        "operationId": "bpn_getPlayersAroundCountry[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -83745,7 +83950,7 @@
     },
     "/api/v1/game/players/around-friends": {
       "get": {
-        "operationId": "Qfn_getPlayersAroundFriends[0]_v1",
+        "operationId": "bpn_getPlayersAroundFriends[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -83944,7 +84149,7 @@
     },
     "/api/v1/game/players/around-region": {
       "get": {
-        "operationId": "Qfn_getPlayersAroundRegion[0]_v1",
+        "operationId": "bpn_getPlayersAroundRegion[0]_v1",
         "parameters": [
           {
             "name": "page",
@@ -84143,7 +84348,7 @@
     },
     "/api/v1/game/players/around-player": {
       "get": {
-        "operationId": "Qfn_getPlayersAroundPlayer[0]_v1",
+        "operationId": "bpn_getPlayersAroundPlayer[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
@@ -84157,7 +84362,7 @@
     },
     "/api/v1/game/upload": {
       "post": {
-        "operationId": "Qfn_uploadScore[0]_v1",
+        "operationId": "bpn_uploadScore[0]_v1",
         "parameters": [],
         "responses": {
           "201": {
@@ -84171,7 +84376,7 @@
     },
     "/api/v1/game/telemetry/downloadReplay": {
       "get": {
-        "operationId": "Qfn_downloadReplay[0]_v1",
+        "operationId": "bpn_downloadReplay[0]_v1",
         "parameters": [
           {
             "name": "playerId",
@@ -84378,7 +84583,7 @@
     },
     "/api/v1/game": {
       "get": {
-        "operationId": "Qfn_healthCheck[0]_v1",
+        "operationId": "bpn_healthCheck[0]_v1",
         "parameters": [],
         "responses": {
           "200": {
