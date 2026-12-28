@@ -22,7 +22,7 @@
     "@hono/zod-validator": "^0.9.1",
     "better-auth": "^1.7.29",
     "drizzle-orm": "^0.45.4",
-    "hono": "^4.13.23",
+    "hono": "^5.0.2",
     "openapi-fetch": "^0.17.0",
     "pg-boss": "^12.41.0",
     "postgres": "^4.2.0",
