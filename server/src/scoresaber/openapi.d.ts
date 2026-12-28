@@ -11,7 +11,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["S5_getHealth_v2"];
+        get: operations["b5_getHealth_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -27,7 +27,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b9_getRealms_v2"];
+        get: operations["_9_getRealms_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -43,7 +43,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b9_getRealmById_v2"];
+        get: operations["_9_getRealmById_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -59,7 +59,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b9_getRealmPPCurve_v2"];
+        get: operations["_9_getRealmPPCurve_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -75,7 +75,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayers_v2"];
+        get: operations["l9_getPlayers_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -91,7 +91,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerCount_v2"];
+        get: operations["l9_getPlayerCount_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -107,7 +107,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getLivePlayerIdAliases_v2"];
+        get: operations["l9_getLivePlayerIdAliases_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -123,7 +123,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerByVanity_v2"];
+        get: operations["l9_getPlayerByVanity_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -139,7 +139,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayer_v2"];
+        get: operations["l9_getPlayer_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -155,7 +155,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerProfile_v2"];
+        get: operations["l9_getPlayerProfile_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -171,7 +171,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerBasic_v2"];
+        get: operations["l9_getPlayerBasic_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -187,7 +187,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerHistory_v2"];
+        get: operations["l9_getPlayerHistory_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -203,7 +203,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getGlobalPlayerHistory_v2"];
+        get: operations["l9_getGlobalPlayerHistory_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -219,7 +219,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerScoreByHash_v2"];
+        get: operations["l9_getPlayerScoreByHash_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -235,7 +235,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["f9_getPlayerScores_v2"];
+        get: operations["l9_getPlayerScores_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -251,7 +251,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Zun_getAliases_v2"];
+        get: operations["spn_getAliases_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -269,7 +269,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Zun_disableAlias_v2"];
+        post: operations["spn_disableAlias_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -285,7 +285,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Zun_disableAllAliases_v2"];
+        post: operations["spn_disableAllAliases_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -299,7 +299,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["c9_getRelationships_v2"];
+        get: operations["a9_getRelationships_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -317,7 +317,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c9_followPlayer_v2"];
+        post: operations["a9_followPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -333,7 +333,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c9_unfollowPlayer_v2"];
+        post: operations["a9_unfollowPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -349,7 +349,39 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["l9_submitProfileReport_v2"];
+        post: operations["o9_submitProfileReport_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/players/{id}/suggestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["O9_getSuggestions_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/players/{id}/suggestions/{leaderboardId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["O9_getPrediction_v2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -363,7 +395,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardListings_v2"];
+        get: operations["F5_getLeaderboardListings_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -379,7 +411,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardById_v2"];
+        get: operations["F5_getLeaderboardById_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -395,7 +427,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardPlayStatsById_v2"];
+        get: operations["F5_getLeaderboardPlayStatsById_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -411,7 +443,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardScoresById_v2"];
+        get: operations["F5_getLeaderboardScoresById_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -427,7 +459,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getDifficultiesForHash_v2"];
+        get: operations["F5_getDifficultiesForHash_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -443,7 +475,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardByHash_v2"];
+        get: operations["F5_getLeaderboardByHash_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -459,7 +491,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["R5_getLeaderboardScoresByHash_v2"];
+        get: operations["F5_getLeaderboardScoresByHash_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -475,9 +507,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["S7_listTournaments_v2"];
+        get: operations["y7_listTournaments_v2"];
         put?: never;
-        post: operations["S7_createTournament_v2"];
+        post: operations["y7_createTournament_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -491,7 +523,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["S7_getWorkflowOptions_v2"];
+        get: operations["y7_getWorkflowOptions_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -507,8 +539,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["S7_getSettings_v2"];
-        put: operations["S7_upsertSettings_v2"];
+        get: operations["y7_getSettings_v2"];
+        put: operations["y7_upsertSettings_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -523,7 +555,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b7_listPlayerTournaments_v2"];
+        get: operations["_7_listPlayerTournaments_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -539,7 +571,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b7_listPlayerRooms_v2"];
+        get: operations["_7_listPlayerRooms_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -555,7 +587,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b7_getPlayerRoom_v2"];
+        get: operations["_7_getPlayerRoom_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -571,7 +603,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["b7_getPlayerRoomByInviteCode_v2"];
+        get: operations["_7_getPlayerRoomByInviteCode_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -587,9 +619,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["x7_listRoles_v2"];
+        get: operations["v7_listRoles_v2"];
         put?: never;
-        post: operations["x7_upsertRole_v2"];
+        post: operations["v7_upsertRole_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -606,7 +638,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["x7_deleteRole_v2"];
+        delete: operations["v7_deleteRole_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -621,7 +653,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["x7_assignRole_v2"];
+        post: operations["v7_assignRole_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -638,7 +670,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["x7_unassignRole_v2"];
+        delete: operations["v7_unassignRole_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -651,9 +683,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["x7_listTeams_v2"];
+        get: operations["v7_listTeams_v2"];
         put?: never;
-        post: operations["x7_upsertTeam_v2"];
+        post: operations["v7_upsertTeam_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -670,7 +702,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["x7_deleteTeam_v2"];
+        delete: operations["v7_deleteTeam_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -683,8 +715,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["x7_listAuthorizedPlayers_v2"];
-        put: operations["x7_syncAuthorizedPlayers_v2"];
+        get: operations["v7_listAuthorizedPlayers_v2"];
+        put: operations["v7_syncAuthorizedPlayers_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -699,9 +731,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["v7_listRooms_v2"];
+        get: operations["h7_listRooms_v2"];
         put?: never;
-        post: operations["v7_upsertRoom_v2"];
+        post: operations["h7_upsertRoom_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -715,7 +747,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["v7_getRoomsView_v2"];
+        get: operations["h7_getRoomsView_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -731,7 +763,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["v7_getRoomView_v2"];
+        get: operations["h7_getRoomView_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -748,7 +780,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["v7_setRoomMembers_v2"];
+        put: operations["h7_setRoomMembers_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -764,7 +796,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["v7_setRoomSong_v2"];
+        put: operations["h7_setRoomSong_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -781,7 +813,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v7_closeRoom_v2"];
+        post: operations["h7_closeRoom_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -798,7 +830,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["v7_deleteRoom_v2"];
+        delete: operations["h7_deleteRoom_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -813,7 +845,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_startMap_v2"];
+        post: operations["m7_startMap_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -829,7 +861,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_returnToMenu_v2"];
+        post: operations["m7_returnToMenu_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -845,7 +877,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_prompt_v2"];
+        post: operations["m7_prompt_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -861,7 +893,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_bottifyPlayer_v2"];
+        post: operations["m7_bottifyPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -877,7 +909,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_unbottifyPlayer_v2"];
+        post: operations["m7_unbottifyPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -893,7 +925,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["_7_followRoom_v2"];
+        post: operations["m7_followRoom_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -907,7 +939,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["A7_getMapListings_v2"];
+        get: operations["D7_getMapListings_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -923,7 +955,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["A7_getMapByHash_v2"];
+        get: operations["D7_getMapByHash_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -939,7 +971,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["A7_getMapById_v2"];
+        get: operations["D7_getMapById_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -955,7 +987,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_steamLogin_v2"];
+        get: operations["kon_steamLogin_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -971,7 +1003,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_steamCallback_v2"];
+        get: operations["kon_steamCallback_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -987,7 +1019,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_patreonLogin_v2"];
+        get: operations["kon_patreonLogin_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1003,7 +1035,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_patreonCallback_v2"];
+        get: operations["kon_patreonCallback_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1019,7 +1051,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_discordLogin_v2"];
+        get: operations["kon_discordLogin_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1035,7 +1067,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_discordCallback_v2"];
+        get: operations["kon_discordCallback_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1051,7 +1083,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Ain_getToken_v2"];
+        get: operations["kon_getToken_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1069,7 +1101,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Ain_startEmailLogin_v2"];
+        post: operations["kon_startEmailLogin_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1085,7 +1117,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Ain_verifyEmailLogin_v2"];
+        post: operations["kon_verifyEmailLogin_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1101,7 +1133,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Ain_logout_v2"];
+        post: operations["kon_logout_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1117,7 +1149,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_startSignup_v2"];
+        post: operations["i5_startSignup_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1133,7 +1165,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_completeSignup_v2"];
+        post: operations["i5_completeSignup_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1149,7 +1181,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_loginWithPassword_v2"];
+        post: operations["i5_loginWithPassword_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1165,7 +1197,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_startPasswordReset_v2"];
+        post: operations["i5_startPasswordReset_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1181,7 +1213,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_completePasswordReset_v2"];
+        post: operations["i5_completePasswordReset_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1195,7 +1227,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["p5_getPasswordCredential_v2"];
+        get: operations["i5_getPasswordCredential_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1213,7 +1245,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_startPasswordSetup_v2"];
+        post: operations["i5_startPasswordSetup_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1229,7 +1261,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_completePasswordSetup_v2"];
+        post: operations["i5_completePasswordSetup_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1245,7 +1277,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["p5_changePassword_v2"];
+        post: operations["i5_changePassword_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1261,7 +1293,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c5_startRegistration_v2"];
+        post: operations["$8_startRegistration_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1277,7 +1309,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c5_verifyRegistration_v2"];
+        post: operations["$8_verifyRegistration_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1293,7 +1325,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c5_startAuthentication_v2"];
+        post: operations["$8_startAuthentication_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1309,7 +1341,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["c5_verifyAuthentication_v2"];
+        post: operations["$8_verifyAuthentication_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1323,7 +1355,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["c5_listPasskeys_v2"];
+        get: operations["$8_listPasskeys_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1342,10 +1374,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["c5_deletePasskey_v2"];
+        delete: operations["$8_deletePasskey_v2"];
         options?: never;
         head?: never;
-        patch: operations["c5_renamePasskey_v2"];
+        patch: operations["$8_renamePasskey_v2"];
         trace?: never;
     };
     "/api/v2/auth/device/start": {
@@ -1357,7 +1389,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["s5_startDeviceLogin_v2"];
+        post: operations["Q8_startDeviceLogin_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1371,7 +1403,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["s5_getDeviceLoginStatus_v2"];
+        get: operations["Q8_getDeviceLoginStatus_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1387,7 +1419,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["a9_getAuthorizeInfo_v2"];
+        get: operations["n9_getAuthorizeInfo_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1405,7 +1437,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["a9_approveAuthorization_v2"];
+        post: operations["n9_approveAuthorization_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1421,7 +1453,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["a9_token_v2"];
+        post: operations["n9_token_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1435,7 +1467,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["a9_userinfo_v2"];
+        get: operations["n9_userinfo_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1451,9 +1483,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["n9_listClients_v2"];
+        get: operations["$7_listClients_v2"];
         put?: never;
-        post: operations["n9_createClient_v2"];
+        post: operations["$7_createClient_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1470,10 +1502,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["n9_revokeClient_v2"];
+        delete: operations["$7_revokeClient_v2"];
         options?: never;
         head?: never;
-        patch: operations["n9_updateClient_v2"];
+        patch: operations["$7_updateClient_v2"];
         trace?: never;
     };
     "/api/v2/oauth/clients/{id}/rotate-secret": {
@@ -1485,7 +1517,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["n9_rotateSecret_v2"];
+        post: operations["$7_rotateSecret_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1501,7 +1533,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Gan_authenticate_v2"];
+        post: operations["qsn_authenticate_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1521,7 +1553,7 @@ export interface paths {
          * Upload a game score
          * @description Requires a game session. Lower or duplicate scores are accepted when otherwise valid.
          */
-        post: operations["Gan_uploadScore_v2"];
+        post: operations["qsn_uploadScore_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1536,7 +1568,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["Gan_setActiveRealms_v2"];
+        put: operations["qsn_setActiveRealms_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1553,7 +1585,119 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["h5_registerOfficialBuild_v2"];
+        post: operations["o5_registerOfficialBuild_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["_5_listSabers_v2"];
+        put?: never;
+        /**
+         * Upload a custom saber
+         * @description Stores a .saber file and queues it for conversion. Signed-in players also get it in their library.
+         */
+        post: operations["_5_uploadSaber_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers/stored/{sha256}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Add an already stored saber to the library
+         * @description Lets clients skip the upload when someone has already uploaded the same file.
+         */
+        put: operations["_5_addStoredSaber_v2"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers/modelsaber/{assetId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Use a ModelSaber saber
+         * @description Returns the shared copy of a ModelSaber saber, fetching and converting it the first time it is used.
+         */
+        post: operations["_5_addModelSaber_v2"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers/{saberId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["_5_getSaber_v2"];
+        put?: never;
+        post?: never;
+        delete: operations["_5_deleteSaber_v2"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers/played": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Look up the saber a player is using
+         * @description Resolves the saber description sent with a live replay to a saber in the player library.
+         */
+        get: operations["_5_getPlayedSaber_v2"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/sabers/{saberId}/model": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["_5_downloadModel_v2"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -1567,9 +1711,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["v9_getRequests_v2"];
+        get: operations["h9_getRequests_v2"];
         put?: never;
-        post: operations["v9_createRequest_v2"];
+        post: operations["h9_createRequest_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1583,8 +1727,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["v9_getRequestById_v2"];
-        put: operations["v9_replaceRequest_v2"];
+        get: operations["h9_getRequestById_v2"];
+        put: operations["h9_replaceRequest_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1601,7 +1745,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_createUnrankRequest_v2"];
+        post: operations["h9_createUnrankRequest_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1617,7 +1761,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_rtVote_v2"];
+        post: operations["h9_rtVote_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1633,7 +1777,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_rtComment_v2"];
+        post: operations["h9_rtComment_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1649,7 +1793,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_qatVote_v2"];
+        post: operations["h9_qatVote_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1665,7 +1809,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_qatComment_v2"];
+        post: operations["h9_qatComment_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1682,10 +1826,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["v9_rtDeleteComment_v2"];
+        delete: operations["h9_rtDeleteComment_v2"];
         options?: never;
         head?: never;
-        patch: operations["v9_rtEditComment_v2"];
+        patch: operations["h9_rtEditComment_v2"];
         trace?: never;
     };
     "/api/v2/ranking/requests/{id}/qat/comment/{commentId}": {
@@ -1698,10 +1842,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["v9_qatDeleteComment_v2"];
+        delete: operations["h9_qatDeleteComment_v2"];
         options?: never;
         head?: never;
-        patch: operations["v9_qatEditComment_v2"];
+        patch: operations["h9_qatEditComment_v2"];
         trace?: never;
     };
     "/api/v2/ranking/requests/{id}/qualify": {
@@ -1713,7 +1857,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_qualify_v2"];
+        post: operations["h9_qualify_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1729,7 +1873,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_deny_v2"];
+        post: operations["h9_deny_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1745,7 +1889,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["v9_approve_v2"];
+        post: operations["h9_approve_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1759,7 +1903,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["E9_getScore_v2"];
+        get: operations["C9_getScore_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1775,7 +1919,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["E9_getScoreHistory_v2"];
+        get: operations["C9_getScoreHistory_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1791,7 +1935,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["E9_downloadReplay_v2"];
+        get: operations["C9_downloadReplay_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1807,7 +1951,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["E9_getScoreStats_v2"];
+        get: operations["C9_getScoreStats_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1823,9 +1967,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["snn_getAllBadges_v2"];
+        get: operations["nin_getAllBadges_v2"];
         put?: never;
-        post: operations["snn_createBadge_v2"];
+        post: operations["nin_createBadge_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1840,9 +1984,9 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["snn_updateBadge_v2"];
+        put: operations["nin_updateBadge_v2"];
         post?: never;
-        delete: operations["snn_deleteBadge_v2"];
+        delete: operations["nin_deleteBadge_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1855,8 +1999,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["snn_getPlayerBadges_v2"];
-        put: operations["snn_replacePlayerBadges_v2"];
+        get: operations["nin_getPlayerBadges_v2"];
+        put: operations["nin_replacePlayerBadges_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1873,8 +2017,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["snn_assignBadge_v2"];
-        delete: operations["snn_unassignBadge_v2"];
+        post: operations["nin_assignBadge_v2"];
+        delete: operations["nin_unassignBadge_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -1889,7 +2033,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_rankLeaderboard_v2"];
+        post: operations["min_rankLeaderboard_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1905,7 +2049,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_unrankLeaderboard_v2"];
+        post: operations["min_unrankLeaderboard_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1921,7 +2065,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_recalculatePP_v2"];
+        post: operations["min_recalculatePP_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1937,7 +2081,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_setManualPP_v2"];
+        post: operations["min_setManualPP_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1953,7 +2097,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_qualifyLeaderboard_v2"];
+        post: operations["min_qualifyLeaderboard_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1969,7 +2113,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["ynn_loveLeaderboard_v2"];
+        post: operations["min_loveLeaderboard_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1983,10 +2127,26 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["_8_listPermissions_v2"];
+        get: operations["a8_listPermissions_v2"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v2/admin/sabers/{saberId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete: operations["o8_deleteSaber_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2002,7 +2162,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["Enn_deleteScore_v2"];
+        delete: operations["Sin_deleteScore_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2017,7 +2177,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["x8_createDevelopmentCredential_v2"];
+        post: operations["u8_createDevelopmentCredential_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2033,7 +2193,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["x8_revokeDevelopmentCredential_v2"];
+        post: operations["u8_revokeDevelopmentCredential_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2049,7 +2209,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["x8_revokeOfficialBuild_v2"];
+        post: operations["u8_revokeOfficialBuild_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2063,9 +2223,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["x8_getOfficialBuildCompatibility_v2"];
+        get: operations["u8_getOfficialBuildCompatibility_v2"];
         put?: never;
-        post: operations["x8_addOfficialBuildCompatibility_v2"];
+        post: operations["u8_addOfficialBuildCompatibility_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2079,9 +2239,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["Rnn_getActiveBan_v2"];
+        get: operations["Pin_getActiveBan_v2"];
         put?: never;
-        post: operations["Rnn_banPlayer_v2"];
+        post: operations["Pin_banPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2097,7 +2257,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_unbanPlayer_v2"];
+        post: operations["Pin_unbanPlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2113,7 +2273,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_silencePlayer_v2"];
+        post: operations["Pin_silencePlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2129,7 +2289,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_unsilencePlayer_v2"];
+        post: operations["Pin_unsilencePlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2145,7 +2305,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_updateRoleText_v2"];
+        post: operations["Pin_updateRoleText_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2161,7 +2321,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_adminResetCountry_v2"];
+        post: operations["Pin_adminResetCountry_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2177,7 +2337,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_updatePermissions_v2"];
+        post: operations["Pin_updatePermissions_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2193,7 +2353,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["Rnn_mergePlayer_v2"];
+        post: operations["Pin_mergePlayer_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2210,7 +2370,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["Rnn_deleteUserData_v2"];
+        delete: operations["Pin_deleteUserData_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2223,9 +2383,9 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["C8_getVersions_v2"];
+        get: operations["f8_getVersions_v2"];
         put?: never;
-        post: operations["C8_createVersion_v2"];
+        post: operations["f8_createVersion_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2241,7 +2401,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["C8_updateWhitelist_v2"];
+        post: operations["f8_updateWhitelist_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2258,7 +2418,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["C8_deleteVersion_v2"];
+        delete: operations["f8_deleteVersion_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2271,7 +2431,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getMe_v2"];
+        get: operations["Smn_getMe_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2287,8 +2447,8 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getVanity_v2"];
-        put: operations["efn_claimVanity_v2"];
+        get: operations["Smn_getVanity_v2"];
+        put: operations["Smn_claimVanity_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2304,7 +2464,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["efn_updatePinnedScores_v2"];
+        put: operations["Smn_updatePinnedScores_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2320,7 +2480,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["efn_updateProfileCustomization_v2"];
+        put: operations["Smn_updateProfileCustomization_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2336,7 +2496,7 @@ export interface paths {
             cookie?: never;
         };
         get?: never;
-        put: operations["efn_updateProfileCustomizationStyle_v2"];
+        put: operations["Smn_updateProfileCustomizationStyle_v2"];
         post?: never;
         delete?: never;
         options?: never;
@@ -2353,8 +2513,8 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_uploadProfileCustomizationBackground_v2"];
-        delete: operations["efn_resetProfileCustomizationBackground_v2"];
+        post: operations["Smn_uploadProfileCustomizationBackground_v2"];
+        delete: operations["Smn_resetProfileCustomizationBackground_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2367,7 +2527,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getMyInfo_v2"];
+        get: operations["Smn_getMyInfo_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2383,7 +2543,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getQuestKey_v2"];
+        get: operations["Smn_getQuestKey_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2399,7 +2559,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_canResetCountry_v2"];
+        get: operations["Smn_canResetCountry_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2417,7 +2577,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_resetCountry_v2"];
+        post: operations["Smn_resetCountry_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2433,7 +2593,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_updateBio_v2"];
+        post: operations["Smn_updateBio_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2449,7 +2609,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_updateName_v2"];
+        post: operations["Smn_updateName_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2465,7 +2625,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_updateLiveSpectating_v2"];
+        post: operations["Smn_updateLiveSpectating_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2481,7 +2641,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_uploadAvatar_v2"];
+        post: operations["Smn_uploadAvatar_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2497,7 +2657,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_refreshPatreonBenefits_v2"];
+        post: operations["Smn_refreshPatreonBenefits_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2511,7 +2671,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getConnections_v2"];
+        get: operations["Smn_getConnections_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2529,7 +2689,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_switchPrimaryConnection_v2"];
+        post: operations["Smn_switchPrimaryConnection_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2545,7 +2705,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_startOculusEmailMerge_v2"];
+        post: operations["Smn_startOculusEmailMerge_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2561,7 +2721,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_verifyOculusEmailMerge_v2"];
+        post: operations["Smn_verifyOculusEmailMerge_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2575,7 +2735,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["efn_getAccountMergeChallenge_v2"];
+        get: operations["Smn_getAccountMergeChallenge_v2"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2593,7 +2753,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["efn_confirmAccountMerge_v2"];
+        post: operations["Smn_confirmAccountMerge_v2"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2610,7 +2770,7 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        delete: operations["efn_removeConnection_v2"];
+        delete: operations["Smn_removeConnection_v2"];
         options?: never;
         head?: never;
         patch?: never;
@@ -2625,7 +2785,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["bpn_authenticate[0]_v1"];
+        post: operations["Uhn_authenticate[0]_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2639,7 +2799,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getLeaderboard[0]_v1"];
+        get: operations["Uhn_getLeaderboard[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2655,7 +2815,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getLeaderboardAroundFriends[0]_v1"];
+        get: operations["Uhn_getLeaderboardAroundFriends[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2671,7 +2831,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getLeaderboardAroundCountry[0]_v1"];
+        get: operations["Uhn_getLeaderboardAroundCountry[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2687,7 +2847,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getLeaderboardAroundRegion[0]_v1"];
+        get: operations["Uhn_getLeaderboardAroundRegion[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2703,7 +2863,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getLeaderboardAroundPlayer[0]_v1"];
+        get: operations["Uhn_getLeaderboardAroundPlayer[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2719,7 +2879,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getPlayers[0]_v1"];
+        get: operations["Uhn_getPlayers[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2735,7 +2895,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getPlayersAroundCountry[0]_v1"];
+        get: operations["Uhn_getPlayersAroundCountry[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2751,7 +2911,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getPlayersAroundFriends[0]_v1"];
+        get: operations["Uhn_getPlayersAroundFriends[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2767,7 +2927,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getPlayersAroundRegion[0]_v1"];
+        get: operations["Uhn_getPlayersAroundRegion[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2783,7 +2943,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_getPlayersAroundPlayer[0]_v1"];
+        get: operations["Uhn_getPlayersAroundPlayer[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2801,7 +2961,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        post: operations["bpn_uploadScore[0]_v1"];
+        post: operations["Uhn_uploadScore[0]_v1"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2815,7 +2975,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_downloadReplay[0]_v1"];
+        get: operations["Uhn_downloadReplay[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -2831,7 +2991,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["bpn_healthCheck[0]_v1"];
+        get: operations["Uhn_healthCheck[0]_v1"];
         put?: never;
         post?: never;
         delete?: never;
@@ -3108,7 +3268,7 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
-    S5_getHealth_v2: {
+    b5_getHealth_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3125,7 +3285,7 @@ export interface operations {
             };
         };
     };
-    b9_getRealms_v2: {
+    _9_getRealms_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3171,7 +3331,7 @@ export interface operations {
             };
         };
     };
-    b9_getRealmById_v2: {
+    _9_getRealmById_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3291,7 +3451,7 @@ export interface operations {
             };
         };
     };
-    b9_getRealmPPCurve_v2: {
+    _9_getRealmPPCurve_v2: {
         parameters: {
             query?: {
                 leaderboardId?: number;
@@ -3410,7 +3570,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayers_v2: {
+    l9_getPlayers_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -3621,7 +3781,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerCount_v2: {
+    l9_getPlayerCount_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -3775,7 +3935,7 @@ export interface operations {
             };
         };
     };
-    f9_getLivePlayerIdAliases_v2: {
+    l9_getLivePlayerIdAliases_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -3856,7 +4016,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerByVanity_v2: {
+    l9_getPlayerByVanity_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -4132,7 +4292,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayer_v2: {
+    l9_getPlayer_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -4408,7 +4568,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerProfile_v2: {
+    l9_getPlayerProfile_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -4707,7 +4867,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerBasic_v2: {
+    l9_getPlayerBasic_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -4857,7 +5017,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerHistory_v2: {
+    l9_getPlayerHistory_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -4986,7 +5146,7 @@ export interface operations {
             };
         };
     };
-    f9_getGlobalPlayerHistory_v2: {
+    l9_getGlobalPlayerHistory_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5087,7 +5247,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerScoreByHash_v2: {
+    l9_getPlayerScoreByHash_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -5243,7 +5403,7 @@ export interface operations {
             };
         };
     };
-    f9_getPlayerScores_v2: {
+    l9_getPlayerScores_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -5462,7 +5622,7 @@ export interface operations {
             };
         };
     };
-    Zun_getAliases_v2: {
+    spn_getAliases_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5554,7 +5714,7 @@ export interface operations {
             };
         };
     };
-    Zun_disableAlias_v2: {
+    spn_disableAlias_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5665,7 +5825,7 @@ export interface operations {
             };
         };
     };
-    Zun_disableAllAliases_v2: {
+    spn_disableAllAliases_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -5754,7 +5914,7 @@ export interface operations {
             };
         };
     };
-    c9_getRelationships_v2: {
+    a9_getRelationships_v2: {
         parameters: {
             query: {
                 type: "followers" | "following" | "platform-friends";
@@ -5913,7 +6073,7 @@ export interface operations {
             };
         };
     };
-    c9_followPlayer_v2: {
+    a9_followPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -6043,7 +6203,7 @@ export interface operations {
             };
         };
     };
-    c9_unfollowPlayer_v2: {
+    a9_unfollowPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -6173,7 +6333,7 @@ export interface operations {
             };
         };
     };
-    l9_submitProfileReport_v2: {
+    o9_submitProfileReport_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -6341,7 +6501,446 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardListings_v2: {
+    O9_getSuggestions_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PPv3 maps to play next and scores to improve */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        playNext: {
+                            /** @description Accuracy from 0 to 1 */
+                            accuracy: number;
+                            pp: number;
+                            leaderboard: {
+                                id: number;
+                                map: {
+                                    id: number;
+                                    hash: string;
+                                    bsid: string | null;
+                                    songName: string;
+                                    songSubName: string;
+                                    songAuthorName: string;
+                                    levelAuthorName: string;
+                                    bpm: number;
+                                    coverUrl: string;
+                                    verified: boolean;
+                                };
+                                difficulty: {
+                                    id: number;
+                                    difficulty: number;
+                                    rawDifficulty: string;
+                                    gameMode: string;
+                                };
+                                maxScore: number;
+                                totalScores: number;
+                                dailyScores: number;
+                                createdAt: string;
+                                realm: {
+                                    realmId: number;
+                                    realmName: string;
+                                    /** @enum {string} */
+                                    leaderboardStatus: "UNRANKED" | "RANKED" | "QUALIFIED" | "LOVED";
+                                    positiveModifiers: boolean;
+                                    stars: number;
+                                    rankedAt: string | null;
+                                    qualifiedAt: string | null;
+                                    lovedAt: string | null;
+                                };
+                            };
+                            /** @description Total PP the score would add */
+                            gain: number;
+                            /** @description Score the player already has */
+                            current: {
+                                /** @description Accuracy from 0 to 1 */
+                                accuracy: number;
+                                pp: number;
+                            } | null;
+                        }[];
+                        improve: {
+                            /** @description Accuracy from 0 to 1 */
+                            accuracy: number;
+                            pp: number;
+                            leaderboard: {
+                                id: number;
+                                map: {
+                                    id: number;
+                                    hash: string;
+                                    bsid: string | null;
+                                    songName: string;
+                                    songSubName: string;
+                                    songAuthorName: string;
+                                    levelAuthorName: string;
+                                    bpm: number;
+                                    coverUrl: string;
+                                    verified: boolean;
+                                };
+                                difficulty: {
+                                    id: number;
+                                    difficulty: number;
+                                    rawDifficulty: string;
+                                    gameMode: string;
+                                };
+                                maxScore: number;
+                                totalScores: number;
+                                dailyScores: number;
+                                createdAt: string;
+                                realm: {
+                                    realmId: number;
+                                    realmName: string;
+                                    /** @enum {string} */
+                                    leaderboardStatus: "UNRANKED" | "RANKED" | "QUALIFIED" | "LOVED";
+                                    positiveModifiers: boolean;
+                                    stars: number;
+                                    rankedAt: string | null;
+                                    qualifiedAt: string | null;
+                                    lovedAt: string | null;
+                                };
+                            };
+                            /** @description Total PP the score would add */
+                            gain: number;
+                            /** @description Score the player already has */
+                            current: {
+                                /** @description Accuracy from 0 to 1 */
+                                accuracy: number;
+                                pp: number;
+                            } | null;
+                        }[];
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 429;
+                        /** @enum {string} */
+                        error: "Too Many Requests";
+                        /** @enum {string} */
+                        code: "TOO_MANY_REQUESTS";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    O9_getPrediction_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                leaderboardId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description PPv3 score a player is predicted to set on a map */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        predicted: {
+                            /** @description Accuracy from 0 to 1 */
+                            accuracy: number;
+                            pp: number;
+                        };
+                        optimistic: {
+                            /** @description Accuracy from 0 to 1 */
+                            accuracy: number;
+                            pp: number;
+                        };
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 429;
+                        /** @enum {string} */
+                        error: "Too Many Requests";
+                        /** @enum {string} */
+                        code: "TOO_MANY_REQUESTS";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    F5_getLeaderboardListings_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -6511,7 +7110,7 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardById_v2: {
+    F5_getLeaderboardById_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -6661,7 +7260,7 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardPlayStatsById_v2: {
+    F5_getLeaderboardPlayStatsById_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -6791,7 +7390,7 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardScoresById_v2: {
+    F5_getLeaderboardScoresById_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -6968,7 +7567,7 @@ export interface operations {
             };
         };
     };
-    R5_getDifficultiesForHash_v2: {
+    F5_getDifficultiesForHash_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -7088,7 +7687,7 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardByHash_v2: {
+    F5_getLeaderboardByHash_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -7240,7 +7839,7 @@ export interface operations {
             };
         };
     };
-    R5_getLeaderboardScoresByHash_v2: {
+    F5_getLeaderboardScoresByHash_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -7460,7 +8059,7 @@ export interface operations {
             };
         };
     };
-    S7_listTournaments_v2: {
+    y7_listTournaments_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -7506,7 +8105,7 @@ export interface operations {
             };
         };
     };
-    S7_createTournament_v2: {
+    y7_createTournament_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -7650,7 +8249,7 @@ export interface operations {
             };
         };
     };
-    S7_getWorkflowOptions_v2: {
+    y7_getWorkflowOptions_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -7695,7 +8294,7 @@ export interface operations {
             };
         };
     };
-    S7_getSettings_v2: {
+    y7_getSettings_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -7830,7 +8429,7 @@ export interface operations {
             };
         };
     };
-    S7_upsertSettings_v2: {
+    y7_upsertSettings_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -8019,7 +8618,7 @@ export interface operations {
             };
         };
     };
-    b7_listPlayerTournaments_v2: {
+    _7_listPlayerTournaments_v2: {
         parameters: {
             query?: never;
             header?: {
@@ -8070,7 +8669,7 @@ export interface operations {
             };
         };
     };
-    b7_listPlayerRooms_v2: {
+    _7_listPlayerRooms_v2: {
         parameters: {
             query?: never;
             header?: {
@@ -8218,7 +8817,7 @@ export interface operations {
             };
         };
     };
-    b7_getPlayerRoom_v2: {
+    _7_getPlayerRoom_v2: {
         parameters: {
             query?: never;
             header?: {
@@ -8393,7 +8992,7 @@ export interface operations {
             };
         };
     };
-    b7_getPlayerRoomByInviteCode_v2: {
+    _7_getPlayerRoomByInviteCode_v2: {
         parameters: {
             query?: never;
             header?: {
@@ -8567,7 +9166,7 @@ export interface operations {
             };
         };
     };
-    x7_listRoles_v2: {
+    v7_listRoles_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -8679,7 +9278,7 @@ export interface operations {
             };
         };
     };
-    x7_upsertRole_v2: {
+    v7_upsertRole_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -8866,7 +9465,7 @@ export interface operations {
             };
         };
     };
-    x7_deleteRole_v2: {
+    v7_deleteRole_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9016,7 +9615,7 @@ export interface operations {
             };
         };
     };
-    x7_assignRole_v2: {
+    v7_assignRole_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9176,7 +9775,7 @@ export interface operations {
             };
         };
     };
-    x7_unassignRole_v2: {
+    v7_unassignRole_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9327,7 +9926,7 @@ export interface operations {
             };
         };
     };
-    x7_listTeams_v2: {
+    v7_listTeams_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9420,7 +10019,7 @@ export interface operations {
             };
         };
     };
-    x7_upsertTeam_v2: {
+    v7_upsertTeam_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9584,7 +10183,7 @@ export interface operations {
             };
         };
     };
-    x7_deleteTeam_v2: {
+    v7_deleteTeam_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9734,7 +10333,7 @@ export interface operations {
             };
         };
     };
-    x7_listAuthorizedPlayers_v2: {
+    v7_listAuthorizedPlayers_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -9842,7 +10441,7 @@ export interface operations {
             };
         };
     };
-    x7_syncAuthorizedPlayers_v2: {
+    v7_syncAuthorizedPlayers_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10045,7 +10644,7 @@ export interface operations {
             };
         };
     };
-    v7_listRooms_v2: {
+    h7_listRooms_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10184,7 +10783,7 @@ export interface operations {
             };
         };
     };
-    v7_upsertRoom_v2: {
+    h7_upsertRoom_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10421,7 +11020,7 @@ export interface operations {
             };
         };
     };
-    v7_getRoomsView_v2: {
+    h7_getRoomsView_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10654,7 +11253,7 @@ export interface operations {
             };
         };
     };
-    v7_getRoomView_v2: {
+    h7_getRoomView_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -10983,7 +11582,7 @@ export interface operations {
             };
         };
     };
-    v7_setRoomMembers_v2: {
+    h7_setRoomMembers_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -11220,7 +11819,7 @@ export interface operations {
             };
         };
     };
-    v7_setRoomSong_v2: {
+    h7_setRoomSong_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -11481,7 +12080,7 @@ export interface operations {
             };
         };
     };
-    v7_closeRoom_v2: {
+    h7_closeRoom_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -11651,7 +12250,7 @@ export interface operations {
             };
         };
     };
-    v7_deleteRoom_v2: {
+    h7_deleteRoom_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -11821,7 +12420,7 @@ export interface operations {
             };
         };
     };
-    _7_startMap_v2: {
+    m7_startMap_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12006,7 +12605,7 @@ export interface operations {
             };
         };
     };
-    _7_returnToMenu_v2: {
+    m7_returnToMenu_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12176,7 +12775,7 @@ export interface operations {
             };
         };
     };
-    _7_prompt_v2: {
+    m7_prompt_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12361,7 +12960,7 @@ export interface operations {
             };
         };
     };
-    _7_bottifyPlayer_v2: {
+    m7_bottifyPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12545,7 +13144,7 @@ export interface operations {
             };
         };
     };
-    _7_unbottifyPlayer_v2: {
+    m7_unbottifyPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12716,7 +13315,7 @@ export interface operations {
             };
         };
     };
-    _7_followRoom_v2: {
+    m7_followRoom_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -12895,7 +13494,7 @@ export interface operations {
             };
         };
     };
-    A7_getMapListings_v2: {
+    D7_getMapListings_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -13065,7 +13664,7 @@ export interface operations {
             };
         };
     };
-    A7_getMapByHash_v2: {
+    D7_getMapByHash_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -13215,7 +13814,7 @@ export interface operations {
             };
         };
     };
-    A7_getMapById_v2: {
+    D7_getMapById_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -13529,7 +14128,7 @@ export interface operations {
             };
         };
     };
-    Ain_steamLogin_v2: {
+    kon_steamLogin_v2: {
         parameters: {
             query?: {
                 intent?: "login" | "merge";
@@ -13622,7 +14221,7 @@ export interface operations {
             };
         };
     };
-    Ain_steamCallback_v2: {
+    kon_steamCallback_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -13639,7 +14238,7 @@ export interface operations {
             };
         };
     };
-    Ain_patreonLogin_v2: {
+    kon_patreonLogin_v2: {
         parameters: {
             query?: {
                 intent?: "login" | "link";
@@ -13734,7 +14333,7 @@ export interface operations {
             };
         };
     };
-    Ain_patreonCallback_v2: {
+    kon_patreonCallback_v2: {
         parameters: {
             query?: {
                 /** @description Patreon OAuth authorization code */
@@ -13798,7 +14397,7 @@ export interface operations {
             };
         };
     };
-    Ain_discordLogin_v2: {
+    kon_discordLogin_v2: {
         parameters: {
             query?: {
                 intent?: "login" | "link";
@@ -13893,7 +14492,7 @@ export interface operations {
             };
         };
     };
-    Ain_discordCallback_v2: {
+    kon_discordCallback_v2: {
         parameters: {
             query?: {
                 /** @description Discord OAuth authorization code */
@@ -13957,7 +14556,7 @@ export interface operations {
             };
         };
     };
-    Ain_getToken_v2: {
+    kon_getToken_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -13996,7 +14595,7 @@ export interface operations {
             };
         };
     };
-    Ain_startEmailLogin_v2: {
+    kon_startEmailLogin_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14138,7 +14737,7 @@ export interface operations {
             };
         };
     };
-    Ain_verifyEmailLogin_v2: {
+    kon_verifyEmailLogin_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14285,7 +14884,7 @@ export interface operations {
             };
         };
     };
-    Ain_logout_v2: {
+    kon_logout_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14363,7 +14962,7 @@ export interface operations {
             };
         };
     };
-    p5_startSignup_v2: {
+    i5_startSignup_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14505,7 +15104,7 @@ export interface operations {
             };
         };
     };
-    p5_completeSignup_v2: {
+    i5_completeSignup_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14655,7 +15254,7 @@ export interface operations {
             };
         };
     };
-    p5_loginWithPassword_v2: {
+    i5_loginWithPassword_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14760,7 +15359,7 @@ export interface operations {
             };
         };
     };
-    p5_startPasswordReset_v2: {
+    i5_startPasswordReset_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -14902,7 +15501,7 @@ export interface operations {
             };
         };
     };
-    p5_completePasswordReset_v2: {
+    i5_completePasswordReset_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15050,7 +15649,7 @@ export interface operations {
             };
         };
     };
-    p5_getPasswordCredential_v2: {
+    i5_getPasswordCredential_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15092,7 +15691,7 @@ export interface operations {
             };
         };
     };
-    p5_startPasswordSetup_v2: {
+    i5_startPasswordSetup_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15234,7 +15833,7 @@ export interface operations {
             };
         };
     };
-    p5_completePasswordSetup_v2: {
+    i5_completePasswordSetup_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15378,7 +15977,7 @@ export interface operations {
             };
         };
     };
-    p5_changePassword_v2: {
+    i5_changePassword_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15518,7 +16117,7 @@ export interface operations {
             };
         };
     };
-    c5_startRegistration_v2: {
+    $8_startRegistration_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15617,7 +16216,7 @@ export interface operations {
             };
         };
     };
-    c5_verifyRegistration_v2: {
+    $8_verifyRegistration_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15761,7 +16360,7 @@ export interface operations {
             };
         };
     };
-    c5_startAuthentication_v2: {
+    $8_startAuthentication_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15843,7 +16442,7 @@ export interface operations {
             };
         };
     };
-    c5_verifyAuthentication_v2: {
+    $8_verifyAuthentication_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -15987,7 +16586,7 @@ export interface operations {
             };
         };
     };
-    c5_listPasskeys_v2: {
+    $8_listPasskeys_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16033,7 +16632,7 @@ export interface operations {
             };
         };
     };
-    c5_deletePasskey_v2: {
+    $8_deletePasskey_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16144,7 +16743,7 @@ export interface operations {
             };
         };
     };
-    c5_renamePasskey_v2: {
+    $8_renamePasskey_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16265,7 +16864,7 @@ export interface operations {
             };
         };
     };
-    s5_startDeviceLogin_v2: {
+    Q8_startDeviceLogin_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16344,7 +16943,7 @@ export interface operations {
             };
         };
     };
-    s5_getDeviceLoginStatus_v2: {
+    Q8_getDeviceLoginStatus_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16384,7 +16983,7 @@ export interface operations {
             };
         };
     };
-    a9_getAuthorizeInfo_v2: {
+    n9_getAuthorizeInfo_v2: {
         parameters: {
             query: {
                 /** @description OAuth client id */
@@ -16488,7 +17087,7 @@ export interface operations {
             };
         };
     };
-    a9_approveAuthorization_v2: {
+    n9_approveAuthorization_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16598,7 +17197,7 @@ export interface operations {
             };
         };
     };
-    a9_token_v2: {
+    n9_token_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16717,7 +17316,7 @@ export interface operations {
             };
         };
     };
-    a9_userinfo_v2: {
+    n9_userinfo_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16769,7 +17368,7 @@ export interface operations {
             };
         };
     };
-    n9_listClients_v2: {
+    $7_listClients_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16816,7 +17415,7 @@ export interface operations {
             };
         };
     };
-    n9_createClient_v2: {
+    $7_createClient_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -16926,7 +17525,7 @@ export interface operations {
             };
         };
     };
-    n9_revokeClient_v2: {
+    $7_revokeClient_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17056,7 +17655,7 @@ export interface operations {
             };
         };
     };
-    n9_updateClient_v2: {
+    $7_updateClient_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17205,7 +17804,7 @@ export interface operations {
             };
         };
     };
-    n9_rotateSecret_v2: {
+    $7_rotateSecret_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17336,7 +17935,7 @@ export interface operations {
             };
         };
     };
-    Gan_authenticate_v2: {
+    qsn_authenticate_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17558,7 +18157,7 @@ export interface operations {
             };
         };
     };
-    Gan_uploadScore_v2: {
+    qsn_uploadScore_v2: {
         parameters: {
             query?: never;
             header: {
@@ -17595,6 +18194,8 @@ export interface operations {
                      * @description Replay binary file data.
                      */
                     zr: string;
+                    /** @description JSON description of the custom saber used for the play: its SHA-256, size and trail. */
+                    saber?: string;
                 };
             };
         };
@@ -17758,7 +18359,7 @@ export interface operations {
             };
         };
     };
-    Gan_setActiveRealms_v2: {
+    qsn_setActiveRealms_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -17891,7 +18492,7 @@ export interface operations {
             };
         };
     };
-    h5_registerOfficialBuild_v2: {
+    o5_registerOfficialBuild_v2: {
         parameters: {
             query?: never;
             header: {
@@ -18093,7 +18694,913 @@ export interface operations {
             };
         };
     };
-    v9_getRequests_v2: {
+    _5_listSabers_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saber library of the signed-in player */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        sabers: {
+                            /** Format: uuid */
+                            saberId: string;
+                            /** @description SHA-256 hex digest of the .saber file */
+                            sha256: string;
+                            /** @enum {string} */
+                            state: "QUEUED" | "CONVERTING" | "READY" | "FAILED";
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_uploadSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    name: string;
+                    /** Format: binary */
+                    saber: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Uploaded saber */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        saberId: string;
+                        /** @description SHA-256 hex digest of the .saber file */
+                        sha256: string;
+                        /** @enum {string} */
+                        state: "QUEUED" | "CONVERTING" | "READY" | "FAILED";
+                        name: string;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_addStoredSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                sha256: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    name: string;
+                };
+            };
+        };
+        responses: {
+            /** @description Stored saber */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        saberId: string;
+                        /** @description SHA-256 hex digest of the .saber file */
+                        sha256: string;
+                        /** @enum {string} */
+                        state: "QUEUED" | "CONVERTING" | "READY" | "FAILED";
+                        name: string;
+                    };
+                };
+            };
+            /**
+             * @description Bad Request
+             *
+             *     Bad Request
+             */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_addModelSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                assetId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description ModelSaber saber */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        saberId: string;
+                        /** @description SHA-256 hex digest of the .saber file */
+                        sha256: string;
+                        /** @enum {string} */
+                        state: "QUEUED" | "CONVERTING" | "READY" | "FAILED";
+                        name: string;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_getSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saber conversion state */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** Format: uuid */
+                        saberId: string;
+                        /** @description SHA-256 hex digest of the .saber file */
+                        sha256: string;
+                        /** @enum {string} */
+                        state: "QUEUED" | "CONVERTING" | "READY" | "FAILED";
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    _5_deleteSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saber removed from the library */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_getPlayedSaber_v2: {
+        parameters: {
+            query: {
+                playerId: string;
+                /** @description Saber description from the live replay */
+                saber: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saber to show, when its model is ready */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @description Custom saber used in the replay, when its model is ready */
+                        saber: {
+                            /** Format: uuid */
+                            saberId: string;
+                            /** @description Length scale */
+                            length: number;
+                            /** @description Width scale */
+                            width: number;
+                            /** @description Null when the trail was turned off */
+                            trail: {
+                                /**
+                                 * Format: uuid
+                                 * @description Saber the trail comes from, or null for the default trail
+                                 */
+                                saberId: string | null;
+                                /** @description Seconds, or null for the trail's own */
+                                duration: number | null;
+                                /** @description Metres, or null for the trail's own */
+                                width: number | null;
+                                /** @description Seconds the start of the trail stays white */
+                                white: number;
+                            } | null;
+                        } | null;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    _5_downloadModel_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Converted saber model */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": Record<string, never>;
+                };
+            };
+        };
+    };
+    h9_getRequests_v2: {
         parameters: {
             query?: {
                 /** @description Page number */
@@ -18255,7 +19762,7 @@ export interface operations {
             };
         };
     };
-    v9_createRequest_v2: {
+    h9_createRequest_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -18556,7 +20063,7 @@ export interface operations {
             };
         };
     };
-    v9_getRequestById_v2: {
+    h9_getRequestById_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -18810,7 +20317,7 @@ export interface operations {
             };
         };
     };
-    v9_replaceRequest_v2: {
+    h9_replaceRequest_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19113,7 +20620,7 @@ export interface operations {
             };
         };
     };
-    v9_createUnrankRequest_v2: {
+    h9_createUnrankRequest_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19414,7 +20921,7 @@ export interface operations {
             };
         };
     };
-    v9_rtVote_v2: {
+    h9_rtVote_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19540,7 +21047,7 @@ export interface operations {
             };
         };
     };
-    v9_rtComment_v2: {
+    h9_rtComment_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19663,7 +21170,7 @@ export interface operations {
             };
         };
     };
-    v9_qatVote_v2: {
+    h9_qatVote_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19789,7 +21296,7 @@ export interface operations {
             };
         };
     };
-    v9_qatComment_v2: {
+    h9_qatComment_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -19912,7 +21419,7 @@ export interface operations {
             };
         };
     };
-    v9_rtDeleteComment_v2: {
+    h9_rtDeleteComment_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -20050,7 +21557,7 @@ export interface operations {
             };
         };
     };
-    v9_rtEditComment_v2: {
+    h9_rtEditComment_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -20194,7 +21701,7 @@ export interface operations {
             };
         };
     };
-    v9_qatDeleteComment_v2: {
+    h9_qatDeleteComment_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -20332,7 +21839,7 @@ export interface operations {
             };
         };
     };
-    v9_qatEditComment_v2: {
+    h9_qatEditComment_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -20476,7 +21983,7 @@ export interface operations {
             };
         };
     };
-    v9_qualify_v2: {
+    h9_qualify_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -20599,7 +22106,7 @@ export interface operations {
             };
         };
     };
-    v9_deny_v2: {
+    h9_deny_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -20722,7 +22229,7 @@ export interface operations {
             };
         };
     };
-    v9_approve_v2: {
+    h9_approve_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -20845,7 +22352,7 @@ export interface operations {
             };
         };
     };
-    E9_getScore_v2: {
+    C9_getScore_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -21055,6 +22562,29 @@ export interface operations {
                                 fullSwingFcAcc: number;
                             };
                         } | null;
+                        /** @description Custom saber used in the replay, when its model is ready */
+                        saber: {
+                            /** Format: uuid */
+                            saberId: string;
+                            /** @description Length scale */
+                            length: number;
+                            /** @description Width scale */
+                            width: number;
+                            /** @description Null when the trail was turned off */
+                            trail: {
+                                /**
+                                 * Format: uuid
+                                 * @description Saber the trail comes from, or null for the default trail
+                                 */
+                                saberId: string | null;
+                                /** @description Seconds, or null for the trail's own */
+                                duration: number | null;
+                                /** @description Metres, or null for the trail's own */
+                                width: number | null;
+                                /** @description Seconds the start of the trail stays white */
+                                white: number;
+                            } | null;
+                        } | null;
                     };
                 };
             };
@@ -21150,7 +22680,7 @@ export interface operations {
             };
         };
     };
-    E9_getScoreHistory_v2: {
+    C9_getScoreHistory_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -21357,7 +22887,7 @@ export interface operations {
             };
         };
     };
-    E9_downloadReplay_v2: {
+    C9_downloadReplay_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -21521,7 +23051,7 @@ export interface operations {
             };
         };
     };
-    E9_getScoreStats_v2: {
+    C9_getScoreStats_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -21779,7 +23309,7 @@ export interface operations {
             };
         };
     };
-    snn_getAllBadges_v2: {
+    nin_getAllBadges_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -21822,7 +23352,7 @@ export interface operations {
             };
         };
     };
-    snn_createBadge_v2: {
+    nin_createBadge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -21960,7 +23490,7 @@ export interface operations {
             };
         };
     };
-    snn_updateBadge_v2: {
+    nin_updateBadge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -22121,7 +23651,7 @@ export interface operations {
             };
         };
     };
-    snn_deleteBadge_v2: {
+    nin_deleteBadge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -22271,7 +23801,7 @@ export interface operations {
             };
         };
     };
-    snn_getPlayerBadges_v2: {
+    nin_getPlayerBadges_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -22383,7 +23913,7 @@ export interface operations {
             };
         };
     };
-    snn_replacePlayerBadges_v2: {
+    nin_replacePlayerBadges_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -22547,7 +24077,7 @@ export interface operations {
             };
         };
     };
-    snn_assignBadge_v2: {
+    nin_assignBadge_v2: {
         parameters: {
             query?: {
                 /** @description Badge description override */
@@ -22704,7 +24234,7 @@ export interface operations {
             };
         };
     };
-    snn_unassignBadge_v2: {
+    nin_unassignBadge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -22815,7 +24345,7 @@ export interface operations {
             };
         };
     };
-    ynn_rankLeaderboard_v2: {
+    min_rankLeaderboard_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -22981,7 +24511,7 @@ export interface operations {
             };
         };
     };
-    ynn_unrankLeaderboard_v2: {
+    min_unrankLeaderboard_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -23138,7 +24668,7 @@ export interface operations {
             };
         };
     };
-    ynn_recalculatePP_v2: {
+    min_recalculatePP_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -23256,7 +24786,7 @@ export interface operations {
             };
         };
     };
-    ynn_setManualPP_v2: {
+    min_setManualPP_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -23422,7 +24952,7 @@ export interface operations {
             };
         };
     };
-    ynn_qualifyLeaderboard_v2: {
+    min_qualifyLeaderboard_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -23578,7 +25108,7 @@ export interface operations {
             };
         };
     };
-    ynn_loveLeaderboard_v2: {
+    min_loveLeaderboard_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -23734,7 +25264,7 @@ export interface operations {
             };
         };
     };
-    _8_listPermissions_v2: {
+    a8_listPermissions_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -23774,7 +25304,156 @@ export interface operations {
             };
         };
     };
-    Enn_deleteScore_v2: {
+    o8_deleteSaber_v2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                saberId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Saber deletion result */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        success: boolean;
+                    };
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "VALIDATION_ERROR";
+                        message: string;
+                        details?: {
+                            field?: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "REQUEST_VALIDATION_ERROR";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 400;
+                        /** @enum {string} */
+                        error: "Bad Request";
+                        /** @enum {string} */
+                        code: "INVALID_PATH_PARAMETER";
+                        message: string;
+                        details: {
+                            errors: {
+                                path: string;
+                                message: string;
+                            }[];
+                        };
+                    };
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 401;
+                        /** @enum {string} */
+                        error: "Unauthorized";
+                        /** @enum {string} */
+                        code: "UNAUTHORIZED";
+                        message: string;
+                    };
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 404;
+                        /** @enum {string} */
+                        error: "Not Found";
+                        /** @enum {string} */
+                        code: "NOT_FOUND";
+                        message: string;
+                        details?: {
+                            resource: string;
+                            id?: string | number;
+                        };
+                    };
+                };
+            };
+            /** @description Internal Server Error */
+            500: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "EXTERNAL_SERVICE_ERROR";
+                        message: string;
+                        details: {
+                            service: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "DATABASE_WRITE_ERROR";
+                        message: string;
+                        details: {
+                            operation: string;
+                        };
+                    } | {
+                        /** @enum {number} */
+                        statusCode: 500;
+                        /** @enum {string} */
+                        error: "Internal Server Error";
+                        /** @enum {string} */
+                        code: "INTERNAL_SERVER_ERROR";
+                        message: string;
+                    };
+                };
+            };
+        };
+    };
+    Sin_deleteScore_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -23884,7 +25563,7 @@ export interface operations {
             };
         };
     };
-    x8_createDevelopmentCredential_v2: {
+    u8_createDevelopmentCredential_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24032,7 +25711,7 @@ export interface operations {
             };
         };
     };
-    x8_revokeDevelopmentCredential_v2: {
+    u8_revokeDevelopmentCredential_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24180,7 +25859,7 @@ export interface operations {
             };
         };
     };
-    x8_revokeOfficialBuild_v2: {
+    u8_revokeOfficialBuild_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24328,7 +26007,7 @@ export interface operations {
             };
         };
     };
-    x8_getOfficialBuildCompatibility_v2: {
+    u8_getOfficialBuildCompatibility_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24370,7 +26049,7 @@ export interface operations {
             };
         };
     };
-    x8_addOfficialBuildCompatibility_v2: {
+    u8_addOfficialBuildCompatibility_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24530,7 +26209,7 @@ export interface operations {
             };
         };
     };
-    Rnn_getActiveBan_v2: {
+    Pin_getActiveBan_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24645,7 +26324,7 @@ export interface operations {
             };
         };
     };
-    Rnn_banPlayer_v2: {
+    Pin_banPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24819,7 +26498,7 @@ export interface operations {
             };
         };
     };
-    Rnn_unbanPlayer_v2: {
+    Pin_unbanPlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -24929,7 +26608,7 @@ export interface operations {
             };
         };
     };
-    Rnn_silencePlayer_v2: {
+    Pin_silencePlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25052,7 +26731,7 @@ export interface operations {
             };
         };
     };
-    Rnn_unsilencePlayer_v2: {
+    Pin_unsilencePlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25162,7 +26841,7 @@ export interface operations {
             };
         };
     };
-    Rnn_updateRoleText_v2: {
+    Pin_updateRoleText_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25283,7 +26962,7 @@ export interface operations {
             };
         };
     };
-    Rnn_adminResetCountry_v2: {
+    Pin_adminResetCountry_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25404,7 +27083,7 @@ export interface operations {
             };
         };
     };
-    Rnn_updatePermissions_v2: {
+    Pin_updatePermissions_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25528,7 +27207,7 @@ export interface operations {
             };
         };
     };
-    Rnn_mergePlayer_v2: {
+    Pin_mergePlayer_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25717,7 +27396,7 @@ export interface operations {
             };
         };
     };
-    Rnn_deleteUserData_v2: {
+    Pin_deleteUserData_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25886,7 +27565,7 @@ export interface operations {
             };
         };
     };
-    C8_getVersions_v2: {
+    f8_getVersions_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -25932,7 +27611,7 @@ export interface operations {
             };
         };
     };
-    C8_createVersion_v2: {
+    f8_createVersion_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26082,7 +27761,7 @@ export interface operations {
             };
         };
     };
-    C8_updateWhitelist_v2: {
+    f8_updateWhitelist_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26204,7 +27883,7 @@ export interface operations {
             };
         };
     };
-    C8_deleteVersion_v2: {
+    f8_deleteVersion_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26314,7 +27993,7 @@ export interface operations {
             };
         };
     };
-    efn_getMe_v2: {
+    Smn_getMe_v2: {
         parameters: {
             query?: {
                 /** @description Realm ID (defaults to the active realm) */
@@ -26453,7 +28132,7 @@ export interface operations {
             };
         };
     };
-    efn_getVanity_v2: {
+    Smn_getVanity_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26493,7 +28172,7 @@ export interface operations {
             };
         };
     };
-    efn_claimVanity_v2: {
+    Smn_claimVanity_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26672,7 +28351,7 @@ export interface operations {
             };
         };
     };
-    efn_updatePinnedScores_v2: {
+    Smn_updatePinnedScores_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -26853,7 +28532,7 @@ export interface operations {
             };
         };
     };
-    efn_updateProfileCustomization_v2: {
+    Smn_updateProfileCustomization_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27054,7 +28733,7 @@ export interface operations {
             };
         };
     };
-    efn_updateProfileCustomizationStyle_v2: {
+    Smn_updateProfileCustomizationStyle_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27247,7 +28926,7 @@ export interface operations {
             };
         };
     };
-    efn_uploadProfileCustomizationBackground_v2: {
+    Smn_uploadProfileCustomizationBackground_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27434,7 +29113,7 @@ export interface operations {
             };
         };
     };
-    efn_resetProfileCustomizationBackground_v2: {
+    Smn_resetProfileCustomizationBackground_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27566,7 +29245,7 @@ export interface operations {
             };
         };
     };
-    efn_getMyInfo_v2: {
+    Smn_getMyInfo_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27606,7 +29285,7 @@ export interface operations {
             };
         };
     };
-    efn_getQuestKey_v2: {
+    Smn_getQuestKey_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27666,7 +29345,7 @@ export interface operations {
             };
         };
     };
-    efn_canResetCountry_v2: {
+    Smn_canResetCountry_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27707,7 +29386,7 @@ export interface operations {
             };
         };
     };
-    efn_resetCountry_v2: {
+    Smn_resetCountry_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27815,7 +29494,7 @@ export interface operations {
             };
         };
     };
-    efn_updateBio_v2: {
+    Smn_updateBio_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -27930,7 +29609,7 @@ export interface operations {
             };
         };
     };
-    efn_updateName_v2: {
+    Smn_updateName_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28045,7 +29724,7 @@ export interface operations {
             };
         };
     };
-    efn_updateLiveSpectating_v2: {
+    Smn_updateLiveSpectating_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28160,7 +29839,7 @@ export interface operations {
             };
         };
     };
-    efn_uploadAvatar_v2: {
+    Smn_uploadAvatar_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28314,7 +29993,7 @@ export interface operations {
             };
         };
     };
-    efn_refreshPatreonBenefits_v2: {
+    Smn_refreshPatreonBenefits_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28416,7 +30095,7 @@ export interface operations {
             };
         };
     };
-    efn_getConnections_v2: {
+    Smn_getConnections_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28466,7 +30145,7 @@ export interface operations {
             };
         };
     };
-    efn_switchPrimaryConnection_v2: {
+    Smn_switchPrimaryConnection_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28631,7 +30310,7 @@ export interface operations {
             };
         };
     };
-    efn_startOculusEmailMerge_v2: {
+    Smn_startOculusEmailMerge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28773,7 +30452,7 @@ export interface operations {
             };
         };
     };
-    efn_verifyOculusEmailMerge_v2: {
+    Smn_verifyOculusEmailMerge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -28972,7 +30651,7 @@ export interface operations {
             };
         };
     };
-    efn_getAccountMergeChallenge_v2: {
+    Smn_getAccountMergeChallenge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -29161,7 +30840,7 @@ export interface operations {
             };
         };
     };
-    efn_confirmAccountMerge_v2: {
+    Smn_confirmAccountMerge_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -29334,7 +31013,7 @@ export interface operations {
             };
         };
     };
-    efn_removeConnection_v2: {
+    Smn_removeConnection_v2: {
         parameters: {
             query?: never;
             header?: never;
@@ -29444,7 +31123,7 @@ export interface operations {
             };
         };
     };
-    "bpn_authenticate[0]_v1": {
+    "Uhn_authenticate[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -29461,7 +31140,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getLeaderboard[0]_v1": {
+    "Uhn_getLeaderboard[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29526,7 +31205,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getLeaderboardAroundFriends[0]_v1": {
+    "Uhn_getLeaderboardAroundFriends[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29591,7 +31270,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getLeaderboardAroundCountry[0]_v1": {
+    "Uhn_getLeaderboardAroundCountry[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29656,7 +31335,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getLeaderboardAroundRegion[0]_v1": {
+    "Uhn_getLeaderboardAroundRegion[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29721,7 +31400,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getLeaderboardAroundPlayer[0]_v1": {
+    "Uhn_getLeaderboardAroundPlayer[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -29742,7 +31421,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getPlayers[0]_v1": {
+    "Uhn_getPlayers[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29803,7 +31482,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getPlayersAroundCountry[0]_v1": {
+    "Uhn_getPlayersAroundCountry[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29864,7 +31543,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getPlayersAroundFriends[0]_v1": {
+    "Uhn_getPlayersAroundFriends[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29925,7 +31604,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getPlayersAroundRegion[0]_v1": {
+    "Uhn_getPlayersAroundRegion[0]_v1": {
         parameters: {
             query?: {
                 page?: number;
@@ -29986,7 +31665,7 @@ export interface operations {
             };
         };
     };
-    "bpn_getPlayersAroundPlayer[0]_v1": {
+    "Uhn_getPlayersAroundPlayer[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -30003,7 +31682,7 @@ export interface operations {
             };
         };
     };
-    "bpn_uploadScore[0]_v1": {
+    "Uhn_uploadScore[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
@@ -30020,7 +31699,7 @@ export interface operations {
             };
         };
     };
-    "bpn_downloadReplay[0]_v1": {
+    "Uhn_downloadReplay[0]_v1": {
         parameters: {
             query: {
                 playerId: string;
@@ -30082,7 +31761,7 @@ export interface operations {
             };
         };
     };
-    "bpn_healthCheck[0]_v1": {
+    "Uhn_healthCheck[0]_v1": {
         parameters: {
             query?: never;
             header?: never;
